@@ -1,0 +1,45 @@
+{
+  "dataset_size": 183,
+  "safe_count": 146,
+  "unsafe_count": 37,
+  "primary_model": "Calibrated Random Forest Classifier (100 Trees)",
+  "random_forest": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        30
+      ]
+    ]
+  },
+  "gradient_boosting": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "logistic_regression": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "feature_importance": {
+    "pH": 0.0,
+    "TDS": 0.22,
+    "Turbidity": 0.17,
+    "Fluoride": 0.07,
+    "Nitrate": 0.11,
+    "Iron": 0.12,
+    "Hardness": 0.13,
+    "Chloride": 0.18,
+    "Bacteria": 0.0
+  }
+}

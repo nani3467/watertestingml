@@ -1,0 +1,2829 @@
+District: Tirupati
+Mandal: Renigunta
+Village Name: Adusupalem
+pH: 6.2
+TDS: 1192.0
+Turbidity: 6.6
+Fluoride: 1.4
+Nitrate: 63.8
+Iron: 0.7
+Hardness: 431.0
+Chloride: 428.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Ammavaripatteda
+pH: 7.3
+TDS: 463.0
+Turbidity: 1.8
+Fluoride: 0.45
+Nitrate: 4.4
+Iron: 0.15
+Hardness: 112.0
+Chloride: 144.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Anagunta
+pH: 7.3
+TDS: 117.0
+Turbidity: 0.3
+Fluoride: 0.7
+Nitrate: 14.5
+Iron: 0.17
+Hardness: 115.0
+Chloride: 85.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Annasamipalle
+pH: 7.5
+TDS: 138.0
+Turbidity: 1.0
+Fluoride: 0.78
+Nitrate: 24.4
+Iron: 0.1
+Hardness: 113.0
+Chloride: 123.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Athuru
+pH: 7.3
+TDS: 243.0
+Turbidity: 1.0
+Fluoride: 0.66
+Nitrate: 8.1
+Iron: 0.12
+Hardness: 274.0
+Chloride: 59.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Balupalle
+pH: 8.0
+TDS: 263.0
+Turbidity: 1.2
+Fluoride: 0.61
+Nitrate: 16.4
+Iron: 0.0
+Hardness: 170.0
+Chloride: 121.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Dharmapuram Khandriga
+pH: 8.7
+TDS: 581.0
+Turbidity: 7.5
+Fluoride: 1.21
+Nitrate: 63.3
+Iron: 1.17
+Hardness: 460.0
+Chloride: 289.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Elamandyam
+pH: 7.2
+TDS: 368.0
+Turbidity: 2.3
+Fluoride: 0.41
+Nitrate: 22.1
+Iron: 0.24
+Hardness: 192.0
+Chloride: 63.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Erragunta
+pH: 7.9
+TDS: 223.0
+Turbidity: 1.5
+Fluoride: 0.8
+Nitrate: 10.5
+Iron: 0.05
+Hardness: 114.0
+Chloride: 147.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Erramareddipalem
+pH: 7.8
+TDS: 223.0
+Turbidity: 1.1
+Fluoride: 0.9
+Nitrate: 7.0
+Iron: 0.18
+Hardness: 199.0
+Chloride: 172.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Gajulamandyam
+pH: 6.8
+TDS: 312.0
+Turbidity: 2.8
+Fluoride: 0.87
+Nitrate: 22.9
+Iron: 0.04
+Hardness: 220.0
+Chloride: 178.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Jeepalem
+pH: 7.5
+TDS: 444.0
+Turbidity: 2.8
+Fluoride: 0.46
+Nitrate: 24.7
+Iron: 0.08
+Hardness: 141.0
+Chloride: 118.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Karakambadi (Rural)
+pH: 7.1
+TDS: 346.0
+Turbidity: 0.3
+Fluoride: 0.34
+Nitrate: 25.9
+Iron: 0.21
+Hardness: 115.0
+Chloride: 150.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Kothapalem
+pH: 7.8
+TDS: 383.0
+Turbidity: 1.9
+Fluoride: 0.77
+Nitrate: 27.3
+Iron: 0.06
+Hardness: 145.0
+Chloride: 135.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Kotramangalam
+pH: 7.0
+TDS: 214.0
+Turbidity: 0.9
+Fluoride: 0.54
+Nitrate: 20.3
+Iron: 0.01
+Hardness: 89.0
+Chloride: 166.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Krishnaiah Kalva
+pH: 7.8
+TDS: 464.0
+Turbidity: 2.8
+Fluoride: 0.5
+Nitrate: 25.6
+Iron: 0.15
+Hardness: 193.0
+Chloride: 103.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Krishnapuram
+pH: 5.9
+TDS: 832.0
+Turbidity: 6.9
+Fluoride: 1.22
+Nitrate: 76.3
+Iron: 0.96
+Hardness: 438.0
+Chloride: 430.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Kurukalva
+pH: 8.2
+TDS: 175.0
+Turbidity: 2.0
+Fluoride: 0.54
+Nitrate: 5.9
+Iron: 0.05
+Hardness: 201.0
+Chloride: 46.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Mamandur
+pH: 7.1
+TDS: 235.0
+Turbidity: 2.4
+Fluoride: 0.32
+Nitrate: 6.7
+Iron: 0.13
+Hardness: 233.0
+Chloride: 151.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Molagamudi
+pH: 7.8
+TDS: 144.0
+Turbidity: 1.1
+Fluoride: 0.56
+Nitrate: 7.4
+Iron: 0.01
+Hardness: 146.0
+Chloride: 122.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Nallapalem
+pH: 8.9
+TDS: 748.0
+Turbidity: 8.8
+Fluoride: 1.88
+Nitrate: 68.7
+Iron: 0.6
+Hardness: 321.0
+Chloride: 421.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: R. Mallavaram
+pH: 7.2
+TDS: 310.0
+Turbidity: 2.6
+Fluoride: 0.7
+Nitrate: 4.0
+Iron: 0.12
+Hardness: 238.0
+Chloride: 138.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Renigunta (Census Town)
+pH: 7.2
+TDS: 421.0
+Turbidity: 1.1
+Fluoride: 0.29
+Nitrate: 27.9
+Iron: 0.09
+Hardness: 149.0
+Chloride: 107.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Renigunta Agraharam
+pH: 7.0
+TDS: 282.0
+Turbidity: 0.5
+Fluoride: 0.34
+Nitrate: 28.6
+Iron: 0.15
+Hardness: 255.0
+Chloride: 90.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Sanjeevarayanipatteda
+pH: 6.9
+TDS: 311.0
+Turbidity: 0.6
+Fluoride: 0.81
+Nitrate: 9.2
+Iron: 0.14
+Hardness: 237.0
+Chloride: 43.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Srinivasaudasipuram
+pH: 7.7
+TDS: 348.0
+Turbidity: 0.9
+Fluoride: 0.48
+Nitrate: 9.9
+Iron: 0.14
+Hardness: 171.0
+Chloride: 115.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Surappakasam
+pH: 6.0
+TDS: 953.0
+Turbidity: 7.9
+Fluoride: 1.16
+Nitrate: 72.3
+Iron: 0.87
+Hardness: 449.0
+Chloride: 391.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Thandlam
+pH: 7.9
+TDS: 177.0
+Turbidity: 2.0
+Fluoride: 0.82
+Nitrate: 18.7
+Iron: 0.16
+Hardness: 266.0
+Chloride: 95.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Thathaiah Kalva
+pH: 6.0
+TDS: 943.0
+Turbidity: 9.0
+Fluoride: 1.72
+Nitrate: 61.6
+Iron: 0.65
+Hardness: 467.0
+Chloride: 477.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Thukivakam (Rural)
+pH: 7.9
+TDS: 99.0
+Turbidity: 1.6
+Fluoride: 0.29
+Nitrate: 10.5
+Iron: 0.05
+Hardness: 199.0
+Chloride: 114.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Vedullacheruvu
+pH: 7.3
+TDS: 380.0
+Turbidity: 1.6
+Fluoride: 0.75
+Nitrate: 21.0
+Iron: 0.19
+Hardness: 233.0
+Chloride: 105.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Renigunta
+Village Name: Venkatapuram
+pH: 6.1
+TDS: 705.0
+Turbidity: 6.2
+Fluoride: 1.55
+Nitrate: 47.3
+Iron: 0.36
+Hardness: 483.0
+Chloride: 382.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Achamanaidu Kandriga
+pH: 7.3
+TDS: 299.0
+Turbidity: 2.4
+Fluoride: 0.27
+Nitrate: 16.3
+Iron: 0.04
+Hardness: 112.0
+Chloride: 148.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Baitakodiambedu
+pH: 6.3
+TDS: 763.0
+Turbidity: 7.2
+Fluoride: 1.38
+Nitrate: 62.1
+Iron: 1.1
+Hardness: 503.0
+Chloride: 491.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Beerakuppam
+pH: 7.7
+TDS: 155.0
+Turbidity: 2.9
+Fluoride: 0.66
+Nitrate: 29.9
+Iron: 0.04
+Hardness: 91.0
+Chloride: 109.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Chinna Pattu
+pH: 7.7
+TDS: 160.0
+Turbidity: 2.6
+Fluoride: 0.57
+Nitrate: 14.4
+Iron: 0.05
+Hardness: 169.0
+Chloride: 146.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Kadivedu
+pH: 7.5
+TDS: 445.0
+Turbidity: 0.5
+Fluoride: 0.82
+Nitrate: 23.9
+Iron: 0.21
+Hardness: 177.0
+Chloride: 34.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Kalanjeri
+pH: 8.8
+TDS: 797.0
+Turbidity: 9.3
+Fluoride: 1.97
+Nitrate: 62.0
+Iron: 0.98
+Hardness: 355.0
+Chloride: 366.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Karani
+pH: 7.0
+TDS: 306.0
+Turbidity: 0.9
+Fluoride: 0.31
+Nitrate: 12.6
+Iron: 0.24
+Hardness: 250.0
+Chloride: 89.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Kotta Kadu
+pH: 7.9
+TDS: 373.0
+Turbidity: 1.9
+Fluoride: 0.81
+Nitrate: 4.2
+Iron: 0.13
+Hardness: 116.0
+Chloride: 148.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Krishnapuram
+pH: 7.8
+TDS: 297.0
+Turbidity: 0.7
+Fluoride: 0.57
+Nitrate: 10.0
+Iron: 0.14
+Hardness: 210.0
+Chloride: 23.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Nagalapuram
+pH: 7.2
+TDS: 127.0
+Turbidity: 1.7
+Fluoride: 0.4
+Nitrate: 13.3
+Iron: 0.21
+Hardness: 128.0
+Chloride: 72.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Nandanam
+pH: 7.0
+TDS: 131.0
+Turbidity: 2.5
+Fluoride: 0.72
+Nitrate: 5.2
+Iron: 0.21
+Hardness: 237.0
+Chloride: 78.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Rajula Kandriga
+pH: 8.0
+TDS: 433.0
+Turbidity: 0.9
+Fluoride: 0.61
+Nitrate: 20.2
+Iron: 0.01
+Hardness: 271.0
+Chloride: 154.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Sadasiva
+pH: 6.8
+TDS: 185.0
+Turbidity: 2.8
+Fluoride: 0.23
+Nitrate: 16.0
+Iron: 0.16
+Hardness: 179.0
+Chloride: 144.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Sankarapuram
+pH: 5.9
+TDS: 939.0
+Turbidity: 5.6
+Fluoride: 1.97
+Nitrate: 47.7
+Iron: 1.06
+Hardness: 559.0
+Chloride: 321.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Subbanaidu Kandriga
+pH: 8.0
+TDS: 379.0
+Turbidity: 0.3
+Fluoride: 0.87
+Nitrate: 22.7
+Iron: 0.18
+Hardness: 167.0
+Chloride: 23.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Surutupalle
+pH: 8.0
+TDS: 256.0
+Turbidity: 0.8
+Fluoride: 0.62
+Nitrate: 2.6
+Iron: 0.11
+Hardness: 120.0
+Chloride: 70.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Tripuranathakapuram Palem
+pH: 7.2
+TDS: 419.0
+Turbidity: 2.3
+Fluoride: 0.37
+Nitrate: 9.2
+Iron: 0.1
+Hardness: 185.0
+Chloride: 43.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Tripuranthaka Puram Kota
+pH: 7.2
+TDS: 117.0
+Turbidity: 1.0
+Fluoride: 0.5
+Nitrate: 9.3
+Iron: 0.03
+Hardness: 228.0
+Chloride: 84.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Vellore
+pH: 5.9
+TDS: 928.0
+Turbidity: 7.9
+Fluoride: 1.51
+Nitrate: 54.3
+Iron: 0.71
+Hardness: 322.0
+Chloride: 476.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Nagalapuram
+Village Name: Vembakam
+pH: 8.0
+TDS: 150.0
+Turbidity: 1.3
+Fluoride: 0.81
+Nitrate: 4.2
+Iron: 0.17
+Hardness: 215.0
+Chloride: 117.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Akkurthy
+pH: 9.0
+TDS: 631.0
+Turbidity: 6.7
+Fluoride: 1.32
+Nitrate: 46.8
+Iron: 0.82
+Hardness: 363.0
+Chloride: 387.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ammacheruvu
+pH: 7.4
+TDS: 358.0
+Turbidity: 2.1
+Fluoride: 0.79
+Nitrate: 27.0
+Iron: 0.19
+Hardness: 122.0
+Chloride: 47.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ammapalem
+pH: 7.5
+TDS: 388.0
+Turbidity: 1.0
+Fluoride: 0.24
+Nitrate: 6.8
+Iron: 0.13
+Hardness: 187.0
+Chloride: 120.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ananthapadmanabha Puram
+pH: 7.0
+TDS: 193.0
+Turbidity: 2.8
+Fluoride: 0.57
+Nitrate: 12.3
+Iron: 0.11
+Hardness: 92.0
+Chloride: 136.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Appalayagunta
+pH: 6.1
+TDS: 858.0
+Turbidity: 7.6
+Fluoride: 1.34
+Nitrate: 77.1
+Iron: 0.77
+Hardness: 420.0
+Chloride: 474.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Aravakothuru
+pH: 7.1
+TDS: 471.0
+Turbidity: 1.9
+Fluoride: 0.89
+Nitrate: 9.0
+Iron: 0.01
+Hardness: 205.0
+Chloride: 42.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Bahadur Venkatapuram
+pH: 7.8
+TDS: 387.0
+Turbidity: 2.4
+Fluoride: 0.43
+Nitrate: 13.0
+Iron: 0.25
+Hardness: 86.0
+Chloride: 180.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Bheemavaram
+pH: 8.8
+TDS: 854.0
+Turbidity: 6.7
+Fluoride: 1.9
+Nitrate: 46.7
+Iron: 1.01
+Hardness: 519.0
+Chloride: 410.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Bodavaripalle
+pH: 6.9
+TDS: 161.0
+Turbidity: 2.6
+Fluoride: 0.77
+Nitrate: 8.4
+Iron: 0.07
+Hardness: 89.0
+Chloride: 163.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Bokkasam Palem
+pH: 8.0
+TDS: 473.0
+Turbidity: 0.9
+Fluoride: 0.68
+Nitrate: 21.3
+Iron: 0.16
+Hardness: 195.0
+Chloride: 57.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Brahmanapalle
+pH: 8.1
+TDS: 389.0
+Turbidity: 0.5
+Fluoride: 0.6
+Nitrate: 20.9
+Iron: 0.2
+Hardness: 146.0
+Chloride: 70.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Challapalem
+pH: 8.0
+TDS: 381.0
+Turbidity: 0.4
+Fluoride: 0.56
+Nitrate: 13.1
+Iron: 0.22
+Hardness: 205.0
+Chloride: 166.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Cherlapalle
+pH: 7.3
+TDS: 480.0
+Turbidity: 2.7
+Fluoride: 0.29
+Nitrate: 4.7
+Iron: 0.15
+Hardness: 249.0
+Chloride: 106.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Cherlopalle Vyavasayapu Khandriga
+pH: 7.9
+TDS: 232.0
+Turbidity: 2.9
+Fluoride: 0.22
+Nitrate: 23.7
+Iron: 0.24
+Hardness: 150.0
+Chloride: 88.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Cherukulapadu
+pH: 6.0
+TDS: 1113.0
+Turbidity: 6.1
+Fluoride: 1.28
+Nitrate: 46.2
+Iron: 0.6
+Hardness: 517.0
+Chloride: 318.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Chukkalanidigallu
+pH: 8.1
+TDS: 85.0
+Turbidity: 1.8
+Fluoride: 0.27
+Nitrate: 24.9
+Iron: 0.1
+Hardness: 196.0
+Chloride: 175.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Diguvaveedhi
+pH: 7.8
+TDS: 343.0
+Turbidity: 1.1
+Fluoride: 0.47
+Nitrate: 15.0
+Iron: 0.17
+Hardness: 227.0
+Chloride: 42.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Eguvaveedhi
+pH: 7.8
+TDS: 408.0
+Turbidity: 0.5
+Fluoride: 0.52
+Nitrate: 22.0
+Iron: 0.11
+Hardness: 259.0
+Chloride: 156.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Empedu
+pH: 7.8
+TDS: 336.0
+Turbidity: 1.1
+Fluoride: 0.49
+Nitrate: 12.2
+Iron: 0.16
+Hardness: 190.0
+Chloride: 66.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Erragudipadu
+pH: 7.6
+TDS: 296.0
+Turbidity: 2.7
+Fluoride: 0.47
+Nitrate: 4.7
+Iron: 0.25
+Hardness: 126.0
+Chloride: 163.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Gollapalle @ Venkatapuram
+pH: 8.0
+TDS: 206.0
+Turbidity: 2.1
+Fluoride: 0.32
+Nitrate: 27.1
+Iron: 0.04
+Hardness: 110.0
+Chloride: 103.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Govindaraopalle
+pH: 7.6
+TDS: 476.0
+Turbidity: 0.9
+Fluoride: 0.64
+Nitrate: 23.0
+Iron: 0.24
+Hardness: 177.0
+Chloride: 156.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Guntakindapalle
+pH: 9.1
+TDS: 916.0
+Turbidity: 5.6
+Fluoride: 1.25
+Nitrate: 47.5
+Iron: 0.65
+Hardness: 349.0
+Chloride: 454.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Inagalur
+pH: 7.5
+TDS: 96.0
+Turbidity: 0.3
+Fluoride: 0.88
+Nitrate: 17.9
+Iron: 0.03
+Hardness: 206.0
+Chloride: 125.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kalavagunta
+pH: 7.0
+TDS: 199.0
+Turbidity: 0.8
+Fluoride: 0.89
+Nitrate: 21.0
+Iron: 0.06
+Hardness: 191.0
+Chloride: 83.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kammakothur
+pH: 7.0
+TDS: 433.0
+Turbidity: 2.0
+Fluoride: 0.6
+Nitrate: 4.7
+Iron: 0.04
+Hardness: 194.0
+Chloride: 142.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kapugunneri
+pH: 8.1
+TDS: 318.0
+Turbidity: 1.6
+Fluoride: 0.79
+Nitrate: 8.6
+Iron: 0.1
+Hardness: 160.0
+Chloride: 23.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Konerugunta
+pH: 7.1
+TDS: 225.0
+Turbidity: 0.7
+Fluoride: 0.26
+Nitrate: 27.9
+Iron: 0.05
+Hardness: 84.0
+Chloride: 165.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kothapalle Chinthala
+pH: 7.5
+TDS: 298.0
+Turbidity: 0.3
+Fluoride: 0.51
+Nitrate: 20.0
+Iron: 0.2
+Hardness: 147.0
+Chloride: 31.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kothuru @ Chellamambapuram
+pH: 6.9
+TDS: 369.0
+Turbidity: 1.1
+Fluoride: 0.58
+Nitrate: 15.1
+Iron: 0.18
+Hardness: 271.0
+Chloride: 32.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Kuntipudi
+pH: 7.8
+TDS: 455.0
+Turbidity: 2.1
+Fluoride: 0.45
+Nitrate: 23.4
+Iron: 0.05
+Hardness: 105.0
+Chloride: 109.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Madamala
+pH: 8.9
+TDS: 858.0
+Turbidity: 7.3
+Fluoride: 1.72
+Nitrate: 54.4
+Iron: 0.62
+Hardness: 473.0
+Chloride: 432.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Maddiledu
+pH: 7.8
+TDS: 392.0
+Turbidity: 1.5
+Fluoride: 0.85
+Nitrate: 3.6
+Iron: 0.21
+Hardness: 164.0
+Chloride: 45.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Mangalagunta
+pH: 8.0
+TDS: 229.0
+Turbidity: 2.2
+Fluoride: 0.28
+Nitrate: 23.5
+Iron: 0.16
+Hardness: 209.0
+Chloride: 34.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Mangalapuri
+pH: 7.0
+TDS: 443.0
+Turbidity: 1.8
+Fluoride: 0.41
+Nitrate: 24.0
+Iron: 0.17
+Hardness: 181.0
+Chloride: 144.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Mannavaram
+pH: 6.1
+TDS: 883.0
+Turbidity: 8.1
+Fluoride: 1.11
+Nitrate: 47.2
+Iron: 0.81
+Hardness: 504.0
+Chloride: 283.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Marrimakulachenu Khandriga
+pH: 6.8
+TDS: 402.0
+Turbidity: 2.5
+Fluoride: 0.74
+Nitrate: 27.3
+Iron: 0.05
+Hardness: 110.0
+Chloride: 137.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Melachur
+pH: 6.8
+TDS: 472.0
+Turbidity: 0.3
+Fluoride: 0.26
+Nitrate: 4.4
+Iron: 0.18
+Hardness: 172.0
+Chloride: 115.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Muchivolu
+pH: 7.3
+TDS: 478.0
+Turbidity: 1.8
+Fluoride: 0.81
+Nitrate: 23.8
+Iron: 0.08
+Hardness: 138.0
+Chloride: 113.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Muddumudi
+pH: 6.8
+TDS: 392.0
+Turbidity: 0.6
+Fluoride: 0.7
+Nitrate: 9.2
+Iron: 0.15
+Hardness: 124.0
+Chloride: 65.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Murthy Palem
+pH: 7.2
+TDS: 83.0
+Turbidity: 0.8
+Fluoride: 0.61
+Nitrate: 11.9
+Iron: 0.02
+Hardness: 248.0
+Chloride: 81.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Narayanapuram
+pH: 7.0
+TDS: 264.0
+Turbidity: 1.2
+Fluoride: 0.24
+Nitrate: 17.4
+Iron: 0.23
+Hardness: 228.0
+Chloride: 115.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Obulayapalle
+pH: 8.9
+TDS: 881.0
+Turbidity: 6.2
+Fluoride: 1.45
+Nitrate: 46.2
+Iron: 1.04
+Hardness: 524.0
+Chloride: 272.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Panagallu (Rural)
+pH: 5.9
+TDS: 714.0
+Turbidity: 9.2
+Fluoride: 1.58
+Nitrate: 47.5
+Iron: 0.65
+Hardness: 554.0
+Chloride: 283.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Papanapalle
+pH: 6.9
+TDS: 142.0
+Turbidity: 1.9
+Fluoride: 0.2
+Nitrate: 25.6
+Iron: 0.2
+Hardness: 178.0
+Chloride: 44.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Pathagunta
+pH: 8.9
+TDS: 891.0
+Turbidity: 8.2
+Fluoride: 1.71
+Nitrate: 76.9
+Iron: 0.6
+Hardness: 546.0
+Chloride: 372.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Penubaka
+pH: 7.8
+TDS: 472.0
+Turbidity: 2.3
+Fluoride: 0.52
+Nitrate: 8.0
+Iron: 0.16
+Hardness: 119.0
+Chloride: 160.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Poli
+pH: 8.0
+TDS: 197.0
+Turbidity: 1.4
+Fluoride: 0.66
+Nitrate: 22.8
+Iron: 0.07
+Hardness: 214.0
+Chloride: 37.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Pullareddi Khandriga
+pH: 7.7
+TDS: 393.0
+Turbidity: 1.3
+Fluoride: 0.62
+Nitrate: 9.1
+Iron: 0.25
+Hardness: 168.0
+Chloride: 102.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Rachagunneri
+pH: 6.8
+TDS: 464.0
+Turbidity: 1.4
+Fluoride: 0.4
+Nitrate: 10.4
+Iron: 0.13
+Hardness: 247.0
+Chloride: 131.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ramalingapuram
+pH: 7.5
+TDS: 261.0
+Turbidity: 0.5
+Fluoride: 0.29
+Nitrate: 7.8
+Iron: 0.08
+Hardness: 235.0
+Chloride: 34.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ramanujapalle
+pH: 7.2
+TDS: 434.0
+Turbidity: 2.1
+Fluoride: 0.34
+Nitrate: 4.2
+Iron: 0.05
+Hardness: 175.0
+Chloride: 121.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Ramapuram
+pH: 8.6
+TDS: 1175.0
+Turbidity: 5.9
+Fluoride: 1.45
+Nitrate: 51.4
+Iron: 0.51
+Hardness: 591.0
+Chloride: 365.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Reddipalle
+pH: 9.0
+TDS: 621.0
+Turbidity: 6.7
+Fluoride: 1.86
+Nitrate: 50.3
+Iron: 0.75
+Hardness: 560.0
+Chloride: 419.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Sahasralingeswara Puram
+pH: 7.7
+TDS: 135.0
+Turbidity: 1.6
+Fluoride: 0.86
+Nitrate: 29.8
+Iron: 0.09
+Hardness: 100.0
+Chloride: 70.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Srikalahasti
+pH: 7.9
+TDS: 273.0
+Turbidity: 0.3
+Fluoride: 0.43
+Nitrate: 18.6
+Iron: 0.05
+Hardness: 132.0
+Chloride: 106.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Subbanaidu Khandriga
+pH: 6.8
+TDS: 221.0
+Turbidity: 0.9
+Fluoride: 0.39
+Nitrate: 17.5
+Iron: 0.18
+Hardness: 81.0
+Chloride: 158.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Thondamanadu
+pH: 8.1
+TDS: 194.0
+Turbidity: 1.4
+Fluoride: 0.6
+Nitrate: 24.8
+Iron: 0.14
+Hardness: 187.0
+Chloride: 135.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Udamalapadu
+pH: 6.9
+TDS: 227.0
+Turbidity: 2.7
+Fluoride: 0.43
+Nitrate: 19.1
+Iron: 0.23
+Hardness: 115.0
+Chloride: 167.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Uranduru
+pH: 7.7
+TDS: 455.0
+Turbidity: 2.7
+Fluoride: 0.31
+Nitrate: 28.6
+Iron: 0.08
+Hardness: 156.0
+Chloride: 52.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Vagavedu
+pH: 6.3
+TDS: 1186.0
+Turbidity: 7.6
+Fluoride: 1.49
+Nitrate: 69.8
+Iron: 1.06
+Hardness: 413.0
+Chloride: 414.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Vampalle
+pH: 6.9
+TDS: 349.0
+Turbidity: 1.4
+Fluoride: 0.47
+Nitrate: 14.6
+Iron: 0.12
+Hardness: 142.0
+Chloride: 91.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Vedam
+pH: 8.8
+TDS: 1140.0
+Turbidity: 8.1
+Fluoride: 1.59
+Nitrate: 73.3
+Iron: 0.86
+Hardness: 369.0
+Chloride: 473.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Velampadu
+pH: 7.8
+TDS: 401.0
+Turbidity: 2.5
+Fluoride: 0.34
+Nitrate: 13.3
+Iron: 0.06
+Hardness: 203.0
+Chloride: 148.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Velavedu
+pH: 6.9
+TDS: 280.0
+Turbidity: 2.4
+Fluoride: 0.73
+Nitrate: 4.4
+Iron: 0.14
+Hardness: 125.0
+Chloride: 95.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Vengalampalle @ Endrapalle
+pH: 7.7
+TDS: 439.0
+Turbidity: 0.3
+Fluoride: 0.58
+Nitrate: 11.2
+Iron: 0.01
+Hardness: 252.0
+Chloride: 47.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Srikalahasti
+Village Name: Yarlapudi
+pH: 7.7
+TDS: 258.0
+Turbidity: 0.7
+Fluoride: 0.77
+Nitrate: 4.0
+Iron: 0.2
+Hardness: 150.0
+Chloride: 32.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Akbarnivasa Khandrika
+pH: 8.0
+TDS: 300.0
+Turbidity: 1.9
+Fluoride: 0.8
+Nitrate: 21.3
+Iron: 0.07
+Hardness: 247.0
+Chloride: 20.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Akkamambapuram
+pH: 7.4
+TDS: 283.0
+Turbidity: 2.5
+Fluoride: 0.6
+Nitrate: 29.3
+Iron: 0.18
+Hardness: 267.0
+Chloride: 62.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Alivelu Mangapuram
+pH: 7.3
+TDS: 427.0
+Turbidity: 2.5
+Fluoride: 0.22
+Nitrate: 4.0
+Iron: 0.04
+Hardness: 212.0
+Chloride: 20.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Ammapalem
+pH: 7.1
+TDS: 285.0
+Turbidity: 0.7
+Fluoride: 0.41
+Nitrate: 25.3
+Iron: 0.01
+Hardness: 126.0
+Chloride: 62.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Balasamudram
+pH: 7.8
+TDS: 285.0
+Turbidity: 2.5
+Fluoride: 0.21
+Nitrate: 5.2
+Iron: 0.12
+Hardness: 101.0
+Chloride: 103.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Bangaruyachasamudram
+pH: 7.4
+TDS: 448.0
+Turbidity: 2.6
+Fluoride: 0.62
+Nitrate: 20.3
+Iron: 0.01
+Hardness: 202.0
+Chloride: 145.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Basavayagunta
+pH: 7.6
+TDS: 183.0
+Turbidity: 2.4
+Fluoride: 0.67
+Nitrate: 24.0
+Iron: 0.0
+Hardness: 148.0
+Chloride: 107.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Bommagunta
+pH: 8.2
+TDS: 160.0
+Turbidity: 1.2
+Fluoride: 0.67
+Nitrate: 22.4
+Iron: 0.14
+Hardness: 116.0
+Chloride: 85.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Chelikampadu
+pH: 7.5
+TDS: 199.0
+Turbidity: 2.7
+Fluoride: 0.87
+Nitrate: 25.2
+Iron: 0.24
+Hardness: 96.0
+Chloride: 152.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Chinnannapeta
+pH: 6.9
+TDS: 238.0
+Turbidity: 1.0
+Fluoride: 0.26
+Nitrate: 10.8
+Iron: 0.22
+Hardness: 169.0
+Chloride: 89.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Chintagunta
+pH: 6.9
+TDS: 393.0
+Turbidity: 1.7
+Fluoride: 0.31
+Nitrate: 23.0
+Iron: 0.18
+Hardness: 133.0
+Chloride: 45.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Chinthalacheruvu
+pH: 7.3
+TDS: 121.0
+Turbidity: 2.0
+Fluoride: 0.24
+Nitrate: 27.4
+Iron: 0.09
+Hardness: 113.0
+Chloride: 62.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Gopalakrishnapuram
+pH: 7.2
+TDS: 136.0
+Turbidity: 1.7
+Fluoride: 0.42
+Nitrate: 24.6
+Iron: 0.08
+Hardness: 261.0
+Chloride: 147.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Jangalapalle
+pH: 8.1
+TDS: 397.0
+Turbidity: 0.8
+Fluoride: 0.83
+Nitrate: 26.2
+Iron: 0.12
+Hardness: 113.0
+Chloride: 170.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Kalapadu
+pH: 7.0
+TDS: 420.0
+Turbidity: 1.4
+Fluoride: 0.41
+Nitrate: 21.6
+Iron: 0.13
+Hardness: 210.0
+Chloride: 135.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Kalavalapudi
+pH: 7.2
+TDS: 259.0
+Turbidity: 2.5
+Fluoride: 0.22
+Nitrate: 16.9
+Iron: 0.15
+Hardness: 233.0
+Chloride: 76.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Karasalagunta
+pH: 8.1
+TDS: 429.0
+Turbidity: 0.4
+Fluoride: 0.39
+Nitrate: 20.1
+Iron: 0.23
+Hardness: 243.0
+Chloride: 66.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Kurjagunta
+pH: 7.6
+TDS: 137.0
+Turbidity: 0.7
+Fluoride: 0.62
+Nitrate: 13.9
+Iron: 0.0
+Hardness: 207.0
+Chloride: 63.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Lalapet
+pH: 6.2
+TDS: 651.0
+Turbidity: 6.3
+Fluoride: 1.5
+Nitrate: 64.2
+Iron: 0.75
+Hardness: 337.0
+Chloride: 374.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Mogallagunta
+pH: 9.0
+TDS: 1060.0
+Turbidity: 8.9
+Fluoride: 1.23
+Nitrate: 58.5
+Iron: 0.99
+Hardness: 472.0
+Chloride: 490.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Palemkota
+pH: 9.1
+TDS: 725.0
+Turbidity: 8.2
+Fluoride: 1.49
+Nitrate: 79.1
+Iron: 0.55
+Hardness: 421.0
+Chloride: 417.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Panjam
+pH: 7.3
+TDS: 471.0
+Turbidity: 2.3
+Fluoride: 0.78
+Nitrate: 9.2
+Iron: 0.12
+Hardness: 96.0
+Chloride: 95.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Papamambapuram
+pH: 7.6
+TDS: 304.0
+Turbidity: 2.8
+Fluoride: 0.25
+Nitrate: 22.9
+Iron: 0.01
+Hardness: 187.0
+Chloride: 40.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Paravolu
+pH: 6.9
+TDS: 90.0
+Turbidity: 2.7
+Fluoride: 0.74
+Nitrate: 9.7
+Iron: 0.09
+Hardness: 164.0
+Chloride: 178.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Petluru
+pH: 7.5
+TDS: 329.0
+Turbidity: 2.9
+Fluoride: 0.33
+Nitrate: 16.5
+Iron: 0.22
+Hardness: 182.0
+Chloride: 55.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Siddavaram
+pH: 7.4
+TDS: 288.0
+Turbidity: 1.2
+Fluoride: 0.28
+Nitrate: 9.9
+Iron: 0.03
+Hardness: 170.0
+Chloride: 75.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Somasanigunta
+pH: 8.1
+TDS: 299.0
+Turbidity: 2.7
+Fluoride: 0.33
+Nitrate: 6.2
+Iron: 0.1
+Hardness: 201.0
+Chloride: 102.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Upparapalle
+pH: 7.6
+TDS: 443.0
+Turbidity: 1.0
+Fluoride: 0.87
+Nitrate: 10.0
+Iron: 0.02
+Hardness: 97.0
+Chloride: 95.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Vallivedu
+pH: 6.0
+TDS: 619.0
+Turbidity: 8.0
+Fluoride: 1.25
+Nitrate: 52.8
+Iron: 0.89
+Hardness: 346.0
+Chloride: 480.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Yathaluru
+pH: 7.3
+TDS: 213.0
+Turbidity: 2.6
+Fluoride: 0.66
+Nitrate: 24.2
+Iron: 0.25
+Hardness: 268.0
+Chloride: 51.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Appalayagunta
+pH: 7.5
+TDS: 367.0
+Turbidity: 0.6
+Fluoride: 0.48
+Nitrate: 19.1
+Iron: 0.2
+Hardness: 121.0
+Chloride: 79.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Chittipedu
+pH: 7.4
+TDS: 247.0
+Turbidity: 0.5
+Fluoride: 0.5
+Nitrate: 19.5
+Iron: 0.1
+Hardness: 207.0
+Chloride: 117.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Durgasamudram
+pH: 7.6
+TDS: 403.0
+Turbidity: 0.6
+Fluoride: 0.77
+Nitrate: 24.4
+Iron: 0.2
+Hardness: 167.0
+Chloride: 179.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Gollapalle
+pH: 9.2
+TDS: 748.0
+Turbidity: 7.3
+Fluoride: 1.81
+Nitrate: 50.1
+Iron: 0.67
+Hardness: 545.0
+Chloride: 339.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Gudipalle
+pH: 7.6
+TDS: 170.0
+Turbidity: 1.7
+Fluoride: 0.47
+Nitrate: 27.4
+Iron: 0.13
+Hardness: 160.0
+Chloride: 94.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Isukapalle
+pH: 7.0
+TDS: 157.0
+Turbidity: 0.6
+Fluoride: 0.72
+Nitrate: 28.6
+Iron: 0.12
+Hardness: 80.0
+Chloride: 87.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Kothapalle
+pH: 8.1
+TDS: 289.0
+Turbidity: 0.5
+Fluoride: 0.51
+Nitrate: 8.3
+Iron: 0.17
+Hardness: 266.0
+Chloride: 100.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Krishnapuram
+pH: 7.2
+TDS: 171.0
+Turbidity: 1.5
+Fluoride: 0.27
+Nitrate: 17.8
+Iron: 0.13
+Hardness: 126.0
+Chloride: 25.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Mallam
+pH: 8.1
+TDS: 474.0
+Turbidity: 2.9
+Fluoride: 0.42
+Nitrate: 15.0
+Iron: 0.21
+Hardness: 158.0
+Chloride: 48.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Mannegunta
+pH: 8.0
+TDS: 254.0
+Turbidity: 2.1
+Fluoride: 0.2
+Nitrate: 2.8
+Iron: 0.25
+Hardness: 177.0
+Chloride: 107.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Marripadu
+pH: 7.4
+TDS: 119.0
+Turbidity: 1.4
+Fluoride: 0.41
+Nitrate: 27.7
+Iron: 0.17
+Hardness: 254.0
+Chloride: 53.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Mittapalem
+pH: 5.9
+TDS: 837.0
+Turbidity: 7.9
+Fluoride: 1.77
+Nitrate: 77.6
+Iron: 0.45
+Hardness: 362.0
+Chloride: 402.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Narasimhapuram
+pH: 7.5
+TDS: 235.0
+Turbidity: 1.3
+Fluoride: 0.83
+Nitrate: 4.7
+Iron: 0.03
+Hardness: 272.0
+Chloride: 39.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Neelakantapuram
+pH: 8.0
+TDS: 105.0
+Turbidity: 1.3
+Fluoride: 0.65
+Nitrate: 10.2
+Iron: 0.17
+Hardness: 105.0
+Chloride: 60.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Peddannapeta
+pH: 8.0
+TDS: 301.0
+Turbidity: 1.1
+Fluoride: 0.74
+Nitrate: 16.7
+Iron: 0.06
+Hardness: 253.0
+Chloride: 22.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Peddireddipalle
+pH: 6.9
+TDS: 456.0
+Turbidity: 1.4
+Fluoride: 0.73
+Nitrate: 25.7
+Iron: 0.08
+Hardness: 117.0
+Chloride: 153.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Penuballi
+pH: 7.3
+TDS: 95.0
+Turbidity: 0.4
+Fluoride: 0.32
+Nitrate: 24.4
+Iron: 0.18
+Hardness: 195.0
+Chloride: 50.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Putturupalle
+pH: 8.9
+TDS: 908.0
+Turbidity: 6.8
+Fluoride: 1.84
+Nitrate: 66.3
+Iron: 1.09
+Hardness: 451.0
+Chloride: 299.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Ramapuram
+pH: 6.2
+TDS: 722.0
+Turbidity: 6.0
+Fluoride: 1.86
+Nitrate: 48.6
+Iron: 0.67
+Hardness: 515.0
+Chloride: 295.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Reddypalem
+pH: 7.8
+TDS: 249.0
+Turbidity: 2.1
+Fluoride: 0.31
+Nitrate: 22.8
+Iron: 0.25
+Hardness: 140.0
+Chloride: 135.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Satyavedu Khandrika
+pH: 7.3
+TDS: 260.0
+Turbidity: 2.9
+Fluoride: 0.62
+Nitrate: 6.8
+Iron: 0.22
+Hardness: 162.0
+Chloride: 110.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Seetharamapuram
+pH: 6.9
+TDS: 176.0
+Turbidity: 1.9
+Fluoride: 0.22
+Nitrate: 3.0
+Iron: 0.15
+Hardness: 188.0
+Chloride: 130.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Singapeta
+pH: 7.5
+TDS: 270.0
+Turbidity: 0.4
+Fluoride: 0.87
+Nitrate: 8.4
+Iron: 0.22
+Hardness: 96.0
+Chloride: 97.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Sompalle
+pH: 7.5
+TDS: 178.0
+Turbidity: 1.7
+Fluoride: 0.79
+Nitrate: 13.5
+Iron: 0.02
+Hardness: 280.0
+Chloride: 155.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Timmayagunta
+pH: 7.9
+TDS: 125.0
+Turbidity: 2.6
+Fluoride: 0.43
+Nitrate: 4.5
+Iron: 0.19
+Hardness: 112.0
+Chloride: 72.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Vaddipalem
+pH: 7.8
+TDS: 466.0
+Turbidity: 2.0
+Fluoride: 0.42
+Nitrate: 20.0
+Iron: 0.19
+Hardness: 151.0
+Chloride: 74.0
+Bacteria: Absent
+Water Quality Status: Safe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Venkatapuram
+pH: 5.9
+TDS: 618.0
+Turbidity: 9.2
+Fluoride: 1.33
+Nitrate: 49.3
+Iron: 0.92
+Hardness: 449.0
+Chloride: 500.0
+Bacteria: Present
+Water Quality Status: Unsafe
+
+------------------------------------------------
+
+District: Tirupati
+Mandal: Venkatagiri
+Village Name: Venkatareddipalle
+pH: 7.0
+TDS: 144.0
+Turbidity: 1.0
+Fluoride: 0.28
+Nitrate: 15.2
+Iron: 0.23
+Hardness: 100.0
+Chloride: 94.0
+Bacteria: Absent
+Water Quality Status: Safe
