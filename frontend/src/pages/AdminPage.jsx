@@ -1,5 +1,5 @@
-```jsx
-import React, { useState, useEffect } from 'react';
+
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Lock,
@@ -15,19 +15,21 @@ import {
   Zap
 } from 'lucide-react';
 
-// Render backend API
-const API_URL =
+const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   'https://watertestingml.onrender.com/api';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [loginError, setLoginError] = useState(null);
+  const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
 
   const [villages, setVillages] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+
   const [uploadFile, setUploadFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState(null);
@@ -38,9 +40,9 @@ export default function AdminPage() {
   const [editingVillage, setEditingVillage] = useState(null);
   const [editFormData, setEditFormData] = useState({});
 
-  // ---------------------------------------------------------
-  // CHECK EXISTING LOGIN
-  // ---------------------------------------------------------
+  // =========================================================
+  // CHECK LOGIN
+  // =========================================================
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
 
@@ -50,15 +52,19 @@ export default function AdminPage() {
     }
   }, []);
 
-  // ---------------------------------------------------------
+  // =========================================================
   // FETCH VILLAGES
-  // ---------------------------------------------------------
+  // =========================================================
   const fetchVillages = async () => {
     try {
-      const response = await fetch(`${API_URL}/villages`);
+      const response = await fetch(
+        API_BASE_URL + '/villages'
+      );
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error(
+          'Server returned ' + response.status
+        );
       }
 
       const data = await response.json();
@@ -66,69 +72,84 @@ export default function AdminPage() {
       if (data.success) {
         setVillages(data.data || []);
       } else {
-        console.error('Failed to fetch villages:', data);
+        console.error('Village API error:', data);
       }
-    } catch (err) {
-      console.error('Error fetching admin villages:', err);
-    }
-  };
-
-  // ---------------------------------------------------------
-  // ADMIN LOGIN
-  // ---------------------------------------------------------
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoginError(null);
-
-    try {
-      const response = await fetch(`${API_URL}/admin/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          username,
-          password
-        })
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        localStorage.setItem('adminToken', data.token);
-
-        setIsAuthenticated(true);
-        setPassword('');
-        setLoginError(null);
-
-        fetchVillages();
-      } else {
-        setLoginError(
-          data.message || 'Invalid admin credentials'
-        );
-      }
-    } catch (err) {
-      console.error('Login error:', err);
-      setLoginError(
-        'Server authentication error. Please check the backend connection.'
+    } catch (error) {
+      console.error(
+        'Error fetching villages:',
+        error
       );
     }
   };
 
-  // ---------------------------------------------------------
+  // =========================================================
+  // LOGIN
+  // =========================================================
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    setLoginError('');
+    setLoggingIn(true);
+
+    try {
+      const response = await fetch(
+        API_BASE_URL + '/admin/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            username: username.trim(),
+            password: password
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        localStorage.setItem(
+          'adminToken',
+          data.token
+        );
+
+        setIsAuthenticated(true);
+        setPassword('');
+
+        await fetchVillages();
+      } else {
+        setLoginError(
+          data.message ||
+          'Invalid admin username or password'
+        );
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+
+      setLoginError(
+        'Server authentication error. Please check the Render backend.'
+      );
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  // =========================================================
   // LOGOUT
-  // ---------------------------------------------------------
+  // =========================================================
   const handleLogout = () => {
     localStorage.removeItem('adminToken');
+
     setIsAuthenticated(false);
     setUsername('');
     setPassword('');
     setVillages([]);
   };
 
-  // ---------------------------------------------------------
-  // EXCEL UPLOAD
-  // ---------------------------------------------------------
+  // =========================================================
+  // UPLOAD EXCEL / CSV
+  // =========================================================
   const handleFileUpload = async (e) => {
     e.preventDefault();
 
@@ -145,10 +166,14 @@ export default function AdminPage() {
 
     try {
       const formData = new FormData();
-      formData.append('dataset', uploadFile);
+
+      formData.append(
+        'dataset',
+        uploadFile
+      );
 
       const response = await fetch(
-        `${API_URL}/admin/upload-excel`,
+        API_BASE_URL + '/admin/upload-excel',
         {
           method: 'POST',
           body: formData
@@ -160,46 +185,63 @@ export default function AdminPage() {
       if (response.ok && data.success) {
         setUploadStatus({
           type: 'success',
-          message: data.message
+          message:
+            data.message ||
+            'Dataset imported successfully.'
         });
 
         setUploadFile(null);
 
-        // Reset file input visually
-        e.target.reset();
+        const input =
+          document.getElementById(
+            'dataset-upload'
+          );
+
+        if (input) {
+          input.value = '';
+        }
 
         await fetchVillages();
       } else {
         setUploadStatus({
           type: 'error',
-          message: data.error || 'Upload failed'
+          message:
+            data.error ||
+            data.message ||
+            'Dataset upload failed.'
         });
       }
-    } catch (err) {
-      console.error('Upload error:', err);
+    } catch (error) {
+      console.error(
+        'Upload error:',
+        error
+      );
 
       setUploadStatus({
         type: 'error',
         message:
-          'Failed to upload Excel dataset. Check server connection.'
+          'Cannot connect to the backend server.'
       });
     } finally {
       setUploading(false);
     }
   };
 
-  // ---------------------------------------------------------
+  // =========================================================
   // RETRAIN ML MODEL
-  // ---------------------------------------------------------
+  // =========================================================
   const handleRetrain = async () => {
     setRetraining(true);
     setRetrainStatus(null);
 
     try {
       const response = await fetch(
-        `${API_URL}/admin/retrain`,
+        API_BASE_URL + '/admin/retrain',
         {
-          method: 'POST'
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          }
         }
       );
 
@@ -209,43 +251,51 @@ export default function AdminPage() {
         setRetrainStatus({
           type: 'success',
           message:
-            'Calibrated Random Forest & Model Bundle retrained successfully!'
+            'Calibrated ML model retrained successfully.'
         });
       } else {
         setRetrainStatus({
           type: 'error',
           message:
-            data.error || 'Retraining failed'
+            data.error ||
+            'ML model retraining failed.'
         });
       }
-    } catch (err) {
-      console.error('Retrain error:', err);
+    } catch (error) {
+      console.error(
+        'Retrain error:',
+        error
+      );
 
       setRetrainStatus({
         type: 'error',
         message:
-          'Server error during ML model retraining'
+          'Cannot connect to the ML backend.'
       });
     } finally {
       setRetraining(false);
     }
   };
 
-  // ---------------------------------------------------------
-  // DELETE VILLAGE
-  // ---------------------------------------------------------
+  // =========================================================
+  // DELETE RECORD
+  // =========================================================
   const handleDelete = async (id, name) => {
-    if (
-      !window.confirm(
-        `Are you sure you want to delete water record for ${name}?`
-      )
-    ) {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete the water record for ' +
+        name +
+        '?'
+    );
+
+    if (!confirmed) {
       return;
     }
 
     try {
       const response = await fetch(
-        `${API_URL}/villages/${id}`,
+        API_BASE_URL +
+          '/villages/' +
+          id,
         {
           method: 'DELETE'
         }
@@ -256,42 +306,129 @@ export default function AdminPage() {
       if (response.ok && data.success) {
         await fetchVillages();
       } else {
-        alert(data.error || 'Failed to delete record');
+        alert(
+          data.error ||
+          data.message ||
+          'Unable to delete record.'
+        );
       }
-    } catch (err) {
-      console.error('Delete error:', err);
-      alert('Server error while deleting record');
+    } catch (error) {
+      console.error(
+        'Delete error:',
+        error
+      );
+
+      alert(
+        'Server error while deleting record.'
+      );
     }
   };
 
-  // ---------------------------------------------------------
+  // =========================================================
   // OPEN EDIT MODAL
-  // ---------------------------------------------------------
+  // =========================================================
   const handleOpenEdit = (village) => {
     setEditingVillage(village);
 
     setEditFormData({
-      ...village
+      ...village,
+
+      pH:
+        village.pH !== undefined
+          ? village.pH
+          : '',
+
+      TDS:
+        village.TDS !== undefined
+          ? village.TDS
+          : '',
+
+      Turbidity:
+        village.Turbidity !== undefined
+          ? village.Turbidity
+          : '',
+
+      Fluoride:
+        village.Fluoride !== undefined
+          ? village.Fluoride
+          : '',
+
+      Nitrate:
+        village.Nitrate !== undefined
+          ? village.Nitrate
+          : '',
+
+      Iron:
+        village.Iron !== undefined
+          ? village.Iron
+          : '',
+
+      Hardness:
+        village.Hardness !== undefined
+          ? village.Hardness
+          : '',
+
+      Chloride:
+        village.Chloride !== undefined
+          ? village.Chloride
+          : '',
+
+      Bacteria:
+        village.Bacteria !== undefined
+          ? village.Bacteria
+          : 0
     });
   };
 
-  // ---------------------------------------------------------
+  // =========================================================
   // SAVE EDIT
-  // ---------------------------------------------------------
+  // =========================================================
   const handleSaveEdit = async () => {
     if (!editingVillage) {
       return;
     }
 
     try {
+      const updatedData = {
+        ...editFormData,
+
+        pH: Number(editFormData.pH),
+        TDS: Number(editFormData.TDS),
+        Turbidity: Number(
+          editFormData.Turbidity
+        ),
+        Fluoride: Number(
+          editFormData.Fluoride
+        ),
+        Nitrate: Number(
+          editFormData.Nitrate
+        ),
+        Iron: Number(
+          editFormData.Iron
+        ),
+        Hardness: Number(
+          editFormData.Hardness
+        ),
+        Chloride: Number(
+          editFormData.Chloride
+        ),
+        Bacteria: Number(
+          editFormData.Bacteria
+        )
+      };
+
       const response = await fetch(
-        `${API_URL}/villages/${editingVillage._id}`,
+        API_BASE_URL +
+          '/villages/' +
+          editingVillage._id,
         {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify(editFormData)
+          body: JSON.stringify(
+            updatedData
+          )
         }
       );
 
@@ -300,56 +437,72 @@ export default function AdminPage() {
       if (response.ok && data.success) {
         setEditingVillage(null);
         setEditFormData({});
+
         await fetchVillages();
       } else {
-        alert(data.error || 'Failed to update record');
+        alert(
+          data.error ||
+          data.message ||
+          'Unable to update record.'
+        );
       }
-    } catch (err) {
-      console.error('Edit error:', err);
-      alert('Server error while updating record');
+    } catch (error) {
+      console.error(
+        'Edit error:',
+        error
+      );
+
+      alert(
+        'Server error while updating record.'
+      );
     }
   };
 
-  // ---------------------------------------------------------
-  // FILTER VILLAGES
-  // ---------------------------------------------------------
-  const filteredVillages = villages.filter((v) => {
-    const village =
-      String(v.Village || '').toLowerCase();
+  // =========================================================
+  // SEARCH
+  // =========================================================
+  const filteredVillages =
+    villages.filter((village) => {
+      const villageName =
+        String(
+          village.Village || ''
+        ).toLowerCase();
 
-    const mandal =
-      String(v.Mandal || '').toLowerCase();
+      const mandal =
+        String(
+          village.Mandal || ''
+        ).toLowerCase();
 
-    const district =
-      String(v.District || '').toLowerCase();
+      const district =
+        String(
+          village.District || ''
+        ).toLowerCase();
 
-    const search =
-      searchQuery.toLowerCase();
+      const search =
+        searchQuery.toLowerCase();
 
-    return (
-      village.includes(search) ||
-      mandal.includes(search) ||
-      district.includes(search)
-    );
-  });
+      return (
+        villageName.includes(search) ||
+        mandal.includes(search) ||
+        district.includes(search)
+      );
+    });
 
   // =========================================================
-  // LOGIN PAGE
+  // LOGIN SCREEN
   // =========================================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
 
         <div className="w-full max-w-md">
 
-          <div className="glass-card p-6 sm:p-8 border border-slate-800 rounded-2xl space-y-6 text-center">
+          <div className="glass-card p-8 rounded-2xl border border-slate-800 text-center space-y-6">
 
-            {/* Icon */}
             <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto">
               <Lock className="w-8 h-8 text-cyan-400" />
             </div>
 
-            {/* Heading */}
             <div>
               <h1 className="text-2xl font-bold text-white">
                 Admin Authentication
@@ -360,20 +513,17 @@ export default function AdminPage() {
               </p>
             </div>
 
-            {/* Error */}
             {loginError && (
               <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold">
                 {loginError}
               </div>
             )}
 
-            {/* Login Form */}
             <form
               onSubmit={handleLogin}
               className="space-y-4 text-left"
             >
 
-              {/* Username */}
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Username
@@ -383,15 +533,17 @@ export default function AdminPage() {
                   type="text"
                   value={username}
                   onChange={(e) =>
-                    setUsername(e.target.value)
+                    setUsername(
+                      e.target.value
+                    )
                   }
                   placeholder="admin"
+                  autoComplete="username"
                   required
                   className="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none"
                 />
               </div>
 
-              {/* Password */}
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Password
@@ -401,39 +553,47 @@ export default function AdminPage() {
                   type="password"
                   value={password}
                   onChange={(e) =>
-                    setPassword(e.target.value)
+                    setPassword(
+                      e.target.value
+                    )
                   }
                   placeholder="••••••••"
+                  autoComplete="current-password"
                   required
                   className="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none"
                 />
               </div>
 
-              {/* Login Button */}
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all text-sm"
+                disabled={loggingIn}
+                className="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 shadow-lg shadow-cyan-500/25 transition-all text-sm"
               >
-                Sign In to Admin Console
+                {loggingIn
+                  ? 'Connecting...'
+                  : 'Sign In to Admin Console'}
               </button>
 
             </form>
 
-            {/* Demo credentials */}
             <p className="text-[11px] text-slate-500">
               Default Demo Credentials:
               {' '}
-              Username{' '}
               <strong className="text-slate-300">
                 admin
               </strong>
               {' '}
               |
               {' '}
-              Password{' '}
+              Password:
+              {' '}
               <strong className="text-slate-300">
                 admin
               </strong>
+            </p>
+
+            <p className="text-[10px] text-slate-600 break-all">
+              API: {API_BASE_URL}
             </p>
 
           </div>
@@ -450,9 +610,7 @@ export default function AdminPage() {
   return (
     <div className="space-y-8">
 
-      {/* =====================================================
-          ADMIN HEADER
-      ====================================================== */}
+      {/* HEADER */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
         <div className="flex items-center space-x-4">
@@ -467,8 +625,8 @@ export default function AdminPage() {
             </h1>
 
             <p className="text-sm text-slate-400">
-              Import Excel datasets instantly, trigger ML model
-              retraining, and manage village records.
+              Import Excel datasets, retrain ML models,
+              and manage village records.
             </p>
           </div>
 
@@ -476,57 +634,50 @@ export default function AdminPage() {
 
         <button
           onClick={handleLogout}
-          className="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-rose-400 text-xs font-semibold transition-colors"
+          className="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-rose-400 text-xs font-semibold"
         >
           Sign Out
         </button>
 
       </div>
 
-      {/* =====================================================
-          TOP CONTROLS
-      ====================================================== */}
+      {/* TOP CONTROLS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-        {/* ===================================================
-            EXCEL UPLOAD
-        ==================================================== */}
-        <div className="glass-card p-6 sm:p-8 border border-cyan-500/30 rounded-2xl space-y-4">
+        {/* UPLOAD */}
+        <div className="glass-card p-6 sm:p-8 border-cyan-500/30 space-y-4">
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
 
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <Upload className="w-5 h-5 text-cyan-400" />
-
-              Fast Excel Dataset Importer
-              (.xlsx / .csv)
+              Excel Dataset Importer
             </h2>
 
             <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-
-              <Zap className="w-3 h-3 text-emerald-400" />
-
-              High-Speed Engine
-
+              <Zap className="w-3 h-3" />
+              Active
             </span>
 
           </div>
 
           <p className="text-xs text-slate-400 leading-relaxed">
-            Batch import village records. Existing records
-            will be updated and new villages will be created
-            automatically.
+            Upload your Excel or CSV water-quality dataset.
+            Existing village records will be updated and
+            new records will be created.
           </p>
 
           {uploadStatus && (
             <div
-              className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-                uploadStatus.type === 'success'
-                  ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
-                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-              }`}
+              className={
+                'p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ' +
+                (
+                  uploadStatus.type === 'success'
+                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                    : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+                )
+              }
             >
-
               {uploadStatus.type === 'success' ? (
                 <CheckCircle className="w-4 h-4" />
               ) : (
@@ -534,7 +685,6 @@ export default function AdminPage() {
               )}
 
               {uploadStatus.message}
-
             </div>
           )}
 
@@ -544,65 +694,71 @@ export default function AdminPage() {
           >
 
             <input
+              id="dataset-upload"
               type="file"
               accept=".xlsx,.xls,.csv"
               onChange={(e) =>
-                setUploadFile(e.target.files?.[0] || null)
+                setUploadFile(
+                  e.target.files &&
+                    e.target.files[0]
+                    ? e.target.files[0]
+                    : null
+                )
               }
               className="w-full text-xs text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 cursor-pointer"
             />
 
+            {uploadFile && (
+              <p className="text-xs text-cyan-300">
+                Selected: {uploadFile.name}
+              </p>
+            )}
+
             <button
               type="submit"
-              disabled={!uploadFile || uploading}
+              disabled={
+                !uploadFile ||
+                uploading
+              }
               className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 transition-all text-xs flex items-center justify-center gap-2"
             >
-
               <Upload className="w-4 h-4" />
 
-              <span>
-                {uploading
-                  ? 'Batch Importing Dataset...'
-                  : 'Instant Dataset Import & Update DB'}
-              </span>
-
+              {uploading
+                ? 'Importing Dataset...'
+                : 'Import Dataset & Update Database'}
             </button>
 
           </form>
 
         </div>
 
-        {/* ===================================================
-            RETRAIN ML
-        ==================================================== */}
-        <div className="glass-card p-6 sm:p-8 border border-sky-500/30 rounded-2xl space-y-4 flex flex-col justify-between">
+        {/* RETRAIN */}
+        <div className="glass-card p-6 sm:p-8 border-sky-500/30 space-y-4 flex flex-col justify-between">
 
           <div>
-
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-
               <RefreshCw className="w-5 h-5 text-cyan-400" />
-
-              Retrain Calibrated ML Engine
-
+              Retrain ML Engine
             </h2>
 
             <p className="text-xs text-slate-400 leading-relaxed mt-1">
-              Re-fit the Random Forest model with probability
-              calibration to update continuous probabilities.
+              Retrain the machine-learning model using the
+              current water-quality dataset.
             </p>
-
           </div>
 
           {retrainStatus && (
             <div
-              className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-                retrainStatus.type === 'success'
-                  ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
-                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-              }`}
+              className={
+                'p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ' +
+                (
+                  retrainStatus.type === 'success'
+                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                    : 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+                )
+              }
             >
-
               {retrainStatus.type === 'success' ? (
                 <CheckCircle className="w-4 h-4" />
               ) : (
@@ -610,7 +766,6 @@ export default function AdminPage() {
               )}
 
               {retrainStatus.message}
-
             </div>
           )}
 
@@ -619,44 +774,39 @@ export default function AdminPage() {
             disabled={retraining}
             className="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 disabled:opacity-50 transition-all text-xs flex items-center justify-center gap-2 shadow-lg"
           >
-
             <RefreshCw
-              className={`w-4 h-4 ${
-                retraining ? 'animate-spin' : ''
-              }`}
+              className={
+                'w-4 h-4 ' +
+                (
+                  retraining
+                    ? 'animate-spin'
+                    : ''
+                )
+              }
             />
 
-            <span>
-              {retraining
-                ? 'Retraining ML Models...'
-                : 'Execute ML Model Retraining'}
-            </span>
-
+            {retraining
+              ? 'Retraining ML Models...'
+              : 'Execute ML Model Retraining'}
           </button>
 
         </div>
 
       </div>
 
-      {/* =====================================================
-          VILLAGE DATABASE
-      ====================================================== */}
-      <div className="glass-card p-6 sm:p-8 space-y-6 rounded-2xl">
+      {/* DATABASE */}
+      <div className="glass-card p-6 sm:p-8 space-y-6">
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
           <div>
-
             <h2 className="text-lg font-bold text-white">
-              Village Water Quality Records
-              {' '}
-              ({filteredVillages.length})
+              Village Water Quality Records ({filteredVillages.length})
             </h2>
 
             <p className="text-xs text-slate-400">
-              View, edit parameters, or delete village entries.
+              View, edit, or delete village entries.
             </p>
-
           </div>
 
           <div className="relative w-full sm:w-72">
@@ -667,7 +817,9 @@ export default function AdminPage() {
               type="text"
               value={searchQuery}
               onChange={(e) =>
-                setSearchQuery(e.target.value)
+                setSearchQuery(
+                  e.target.value
+                )
               }
               placeholder="Search records..."
               className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-cyan-500 focus:outline-none"
@@ -685,135 +837,187 @@ export default function AdminPage() {
             <thead className="bg-slate-900/90 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
 
               <tr>
-
                 <th className="p-3">Village</th>
                 <th className="p-3">Mandal</th>
                 <th className="p-3">District</th>
                 <th className="p-3">Classification</th>
                 <th className="p-3">Safe Prob (%)</th>
                 <th className="p-3">Unsafe Prob (%)</th>
-                <th className="p-3">Water Quality Score</th>
+                <th className="p-3">Quality Score</th>
                 <th className="p-3 text-right">Actions</th>
-
               </tr>
 
             </thead>
 
             <tbody className="divide-y divide-slate-800/80 text-slate-300">
 
-              {filteredVillages.map((v, idx) => {
-
-                const isSafe =
-                  (
-                    v.WaterQualityStatus &&
-                    String(v.WaterQualityStatus).toLowerCase() === 'safe'
-                  ) ||
-                  (
-                    v.drinkable &&
-                    String(v.drinkable).toLowerCase() === 'drinkable'
-                  );
-
-                const safeProb =
-                  v.safeProbability ??
-                  (isSafe ? 88.0 : 18.0);
-
-                const unsafeProb =
-                  v.unsafeProbability ??
-                  Number(
-                    (100.0 - Number(safeProb)).toFixed(1)
-                  );
-
-                const score =
-                  v.waterQualityScore ??
-                  v.safetyScore ??
-                  (isSafe ? 88.0 : 42.0);
-
-                return (
-                  <tr
-                    key={v._id || idx}
-                    className="hover:bg-slate-800/40 transition-colors"
-                  >
-
-                    <td className="p-3 font-bold text-white">
-                      {v.Village}
-                    </td>
-
-                    <td className="p-3">
-                      {v.Mandal}
-                    </td>
-
-                    <td className="p-3 text-slate-400">
-                      {v.District}
-                    </td>
-
-                    <td className="p-3">
-
-                      <span
-                        className={`px-2 py-0.5 rounded-full font-bold ${
-                          isSafe
-                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                            : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                        }`}
-                      >
-                        {isSafe
-                          ? 'Drinkable'
-                          : 'Not Drinkable'}
-                      </span>
-
-                    </td>
-
-                    <td className="p-3 font-extrabold text-emerald-400">
-                      {safeProb}%
-                    </td>
-
-                    <td className="p-3 font-extrabold text-rose-400">
-                      {unsafeProb}%
-                    </td>
-
-                    <td className="p-3 font-bold text-cyan-300">
-                      {score}%
-                    </td>
-
-                    <td className="p-3 text-right space-x-2">
-
-                      <button
-                        onClick={() =>
-                          handleOpenEdit(v)
-                        }
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-400 transition-colors"
-                        title="Edit Record"
-                      >
-                        <Edit className="w-3.5 h-3.5" />
-                      </button>
-
-                      <button
-                        onClick={() =>
-                          handleDelete(
-                            v._id,
-                            v.Village
-                          )
-                        }
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition-colors"
-                        title="Delete Record"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-
-                    </td>
-
-                  </tr>
-                );
-              })}
-
-              {filteredVillages.length === 0 && (
+              {filteredVillages.length === 0 ? (
                 <tr>
                   <td
                     colSpan="8"
-                    className="p-8 text-center text-slate-500"
+                    className="p-10 text-center text-slate-500"
                   >
                     No village records found.
                   </td>
                 </tr>
+              ) : (
+                filteredVillages.map(
+                  (village, index) => {
+
+                    const status =
+                      String(
+                        village.WaterQualityStatus ||
+                          ''
+                      ).toLowerCase();
+
+                    const drinkable =
+                      String(
+                        village.drinkable ||
+                          ''
+                      ).toLowerCase();
+
+                    const isSafe =
+                      status === 'safe' ||
+                      drinkable === 'drinkable';
+
+                    const safeProb =
+                      village.safeProbability !==
+                      undefined &&
+                      village.safeProbability !==
+                      null
+                        ? Number(
+                            village.safeProbability
+                          )
+                        : isSafe
+                          ? 88
+                          : 18;
+
+                    const unsafeProb =
+                      village.unsafeProbability !==
+                      undefined &&
+                      village.unsafeProbability !==
+                      null
+                        ? Number(
+                            village.unsafeProbability
+                          )
+                        : 100 - safeProb;
+
+                    const score =
+                      village.waterQualityScore !==
+                        undefined &&
+                      village.waterQualityScore !==
+                        null
+                        ? Number(
+                            village.waterQualityScore
+                          )
+                        : village.safetyScore !==
+                              undefined &&
+                          village.safetyScore !==
+                            null
+                          ? Number(
+                              village.safetyScore
+                            )
+                          : isSafe
+                            ? 88
+                            : 42;
+
+                    return (
+                      <tr
+                        key={
+                          village._id ||
+                          index
+                        }
+                        className="hover:bg-slate-800/40 transition-colors"
+                      >
+
+                        <td className="p-3 font-bold text-white">
+                          {village.Village ||
+                            '-'}
+                        </td>
+
+                        <td className="p-3">
+                          {village.Mandal ||
+                            '-'}
+                        </td>
+
+                        <td className="p-3 text-slate-400">
+                          {village.District ||
+                            '-'}
+                        </td>
+
+                        <td className="p-3">
+
+                          <span
+                            className={
+                              'px-2 py-0.5 rounded-full font-bold ' +
+                              (
+                                isSafe
+                                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                              )
+                            }
+                          >
+                            {isSafe
+                              ? 'Drinkable'
+                              : 'Not Drinkable'}
+                          </span>
+
+                        </td>
+
+                        <td className="p-3 font-extrabold text-emerald-400">
+                          {safeProb.toFixed(
+                            1
+                          )}
+                          %
+                        </td>
+
+                        <td className="p-3 font-extrabold text-rose-400">
+                          {unsafeProb.toFixed(
+                            1
+                          )}
+                          %
+                        </td>
+
+                        <td className="p-3 font-bold text-cyan-300">
+                          {score.toFixed(
+                            1
+                          )}
+                          %
+                        </td>
+
+                        <td className="p-3 text-right whitespace-nowrap">
+
+                          <button
+                            onClick={() =>
+                              handleOpenEdit(
+                                village
+                              )
+                            }
+                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-400 transition-colors mr-2"
+                            title="Edit Record"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            onClick={() =>
+                              handleDelete(
+                                village._id,
+                                village.Village
+                              )
+                            }
+                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition-colors"
+                            title="Delete Record"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+
+                        </td>
+
+                      </tr>
+                    );
+                  }
+                )
               )}
 
             </tbody>
@@ -824,11 +1028,8 @@ export default function AdminPage() {
 
       </div>
 
-      {/* =====================================================
-          EDIT MODAL
-      ====================================================== */}
+      {/* EDIT MODAL */}
       {editingVillage && (
-
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
 
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
@@ -853,164 +1054,81 @@ export default function AdminPage() {
 
             <div className="grid grid-cols-2 gap-3 text-xs">
 
-              {/* pH */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  pH Level
-                </label>
+              {[
+                [
+                  'pH',
+                  'pH Level',
+                  '0.1'
+                ],
+                [
+                  'TDS',
+                  'TDS (mg/L)',
+                  '1'
+                ],
+                [
+                  'Turbidity',
+                  'Turbidity (NTU)',
+                  '0.1'
+                ],
+                [
+                  'Fluoride',
+                  'Fluoride (mg/L)',
+                  '0.01'
+                ],
+                [
+                  'Nitrate',
+                  'Nitrate (mg/L)',
+                  '0.1'
+                ],
+                [
+                  'Iron',
+                  'Iron (mg/L)',
+                  '0.01'
+                ],
+                [
+                  'Hardness',
+                  'Hardness (mg/L)',
+                  '1'
+                ],
+                [
+                  'Chloride',
+                  'Chloride (mg/L)',
+                  '1'
+                ]
+              ].map(
+                ([key, label, step]) => (
+                  <div key={key}>
 
-                <input
-                  type="number"
-                  step="0.1"
-                  value={editFormData.pH ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      pH: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
+                    <label className="block text-slate-300 mb-1 font-semibold">
+                      {label}
+                    </label>
 
-              {/* TDS */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  TDS (mg/L)
-                </label>
+                    <input
+                      type="number"
+                      step={step}
+                      value={
+                        editFormData[
+                          key
+                        ] !== undefined
+                          ? editFormData[
+                              key
+                            ]
+                          : ''
+                      }
+                      onChange={(e) =>
+                        setEditFormData({
+                          ...editFormData,
+                          [key]:
+                            e.target.value
+                        })
+                      }
+                      className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
+                    />
 
-                <input
-                  type="number"
-                  value={editFormData.TDS ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      TDS: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
+                  </div>
+                )
+              )}
 
-              {/* Turbidity */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Turbidity (NTU)
-                </label>
-
-                <input
-                  type="number"
-                  step="0.1"
-                  value={editFormData.Turbidity ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Turbidity: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Fluoride */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Fluoride (mg/L)
-                </label>
-
-                <input
-                  type="number"
-                  step="0.01"
-                  value={editFormData.Fluoride ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Fluoride: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Nitrate */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Nitrate (mg/L)
-                </label>
-
-                <input
-                  type="number"
-                  step="0.1"
-                  value={editFormData.Nitrate ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Nitrate: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Iron */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Iron (mg/L)
-                </label>
-
-                <input
-                  type="number"
-                  step="0.01"
-                  value={editFormData.Iron ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Iron: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Hardness */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Hardness (mg/L)
-                </label>
-
-                <input
-                  type="number"
-                  value={editFormData.Hardness ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Hardness: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Chloride */}
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">
-                  Chloride (mg/L)
-                </label>
-
-                <input
-                  type="number"
-                  value={editFormData.Chloride ?? ''}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      Chloride: e.target.value
-                    })
-                  }
-                  className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
-                />
-              </div>
-
-              {/* Bacteria */}
               <div className="col-span-2">
 
                 <label className="block text-slate-300 mb-1 font-semibold">
@@ -1019,10 +1137,9 @@ export default function AdminPage() {
 
                 <select
                   value={
-                    editFormData.Bacteria === 1 ||
-                    String(
+                    Number(
                       editFormData.Bacteria
-                    ).toLowerCase() === 'present'
+                    ) === 1
                       ? 'Present'
                       : 'Absent'
                   }
@@ -1030,14 +1147,14 @@ export default function AdminPage() {
                     setEditFormData({
                       ...editFormData,
                       Bacteria:
-                        e.target.value === 'Present'
+                        e.target.value ===
+                        'Present'
                           ? 1
                           : 0
                     })
                   }
                   className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold"
                 >
-
                   <option value="Absent">
                     Absent (Safe)
                   </option>
@@ -1045,14 +1162,12 @@ export default function AdminPage() {
                   <option value="Present">
                     Present (Hazardous)
                   </option>
-
                 </select>
 
               </div>
 
             </div>
 
-            {/* Modal Buttons */}
             <div className="flex justify-end space-x-3 pt-3 border-t border-slate-800">
 
               <button
@@ -1069,7 +1184,7 @@ export default function AdminPage() {
                 className="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 shadow"
               >
                 <Save className="w-4 h-4" />
-                Recalculate & Save Changes
+                Recalculate & Save
               </button>
 
             </div>
@@ -1077,7 +1192,6 @@ export default function AdminPage() {
           </div>
 
         </div>
-
       )}
 
     </div>
