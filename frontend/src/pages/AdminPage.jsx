@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
@@ -15,9 +14,17 @@ import {
   Zap
 } from 'lucide-react';
 
+// =========================================================
+// API CONFIGURATION
+// =========================================================
+
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   'https://watertestingml.onrender.com/api';
+
+// =========================================================
+// ADMIN PAGE
+// =========================================================
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -41,8 +48,9 @@ export default function AdminPage() {
   const [editFormData, setEditFormData] = useState({});
 
   // =========================================================
-  // CHECK LOGIN
+  // CHECK EXISTING LOGIN
   // =========================================================
+
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
 
@@ -55,16 +63,13 @@ export default function AdminPage() {
   // =========================================================
   // FETCH VILLAGES
   // =========================================================
+
   const fetchVillages = async () => {
     try {
-      const response = await fetch(
-        API_BASE_URL + '/villages'
-      );
+      const response = await fetch(`${API_BASE_URL}/villages`);
 
       if (!response.ok) {
-        throw new Error(
-          'Server returned ' + response.status
-        );
+        throw new Error(`Server returned ${response.status}`);
       }
 
       const data = await response.json();
@@ -73,18 +78,18 @@ export default function AdminPage() {
         setVillages(data.data || []);
       } else {
         console.error('Village API error:', data);
+        setVillages([]);
       }
     } catch (error) {
-      console.error(
-        'Error fetching villages:',
-        error
-      );
+      console.error('Error fetching villages:', error);
+      setVillages([]);
     }
   };
 
   // =========================================================
   // LOGIN
   // =========================================================
+
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -92,27 +97,21 @@ export default function AdminPage() {
     setLoggingIn(true);
 
     try {
-      const response = await fetch(
-        API_BASE_URL + '/admin/login',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            username: username.trim(),
-            password: password
-          })
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/admin/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: username.trim(),
+          password: password
+        })
+      });
 
       const data = await response.json();
 
       if (response.ok && data.success) {
-        localStorage.setItem(
-          'adminToken',
-          data.token
-        );
+        localStorage.setItem('adminToken', data.token);
 
         setIsAuthenticated(true);
         setPassword('');
@@ -120,8 +119,7 @@ export default function AdminPage() {
         await fetchVillages();
       } else {
         setLoginError(
-          data.message ||
-          'Invalid admin username or password'
+          data.message || 'Invalid admin username or password'
         );
       }
     } catch (error) {
@@ -138,6 +136,7 @@ export default function AdminPage() {
   // =========================================================
   // LOGOUT
   // =========================================================
+
   const handleLogout = () => {
     localStorage.removeItem('adminToken');
 
@@ -145,11 +144,13 @@ export default function AdminPage() {
     setUsername('');
     setPassword('');
     setVillages([]);
+    setLoginError('');
   };
 
   // =========================================================
   // UPLOAD EXCEL / CSV
   // =========================================================
+
   const handleFileUpload = async (e) => {
     e.preventDefault();
 
@@ -158,6 +159,7 @@ export default function AdminPage() {
         type: 'error',
         message: 'Please select an Excel or CSV file.'
       });
+
       return;
     }
 
@@ -167,13 +169,10 @@ export default function AdminPage() {
     try {
       const formData = new FormData();
 
-      formData.append(
-        'dataset',
-        uploadFile
-      );
+      formData.append('dataset', uploadFile);
 
       const response = await fetch(
-        API_BASE_URL + '/admin/upload-excel',
+        `${API_BASE_URL}/admin/upload-excel`,
         {
           method: 'POST',
           body: formData
@@ -187,15 +186,12 @@ export default function AdminPage() {
           type: 'success',
           message:
             data.message ||
-            'Dataset imported successfully.'
+            `Successfully imported ${data.importedCount || 0} records.`
         });
 
         setUploadFile(null);
 
-        const input =
-          document.getElementById(
-            'dataset-upload'
-          );
+        const input = document.getElementById('dataset-upload');
 
         if (input) {
           input.value = '';
@@ -212,15 +208,11 @@ export default function AdminPage() {
         });
       }
     } catch (error) {
-      console.error(
-        'Upload error:',
-        error
-      );
+      console.error('Upload error:', error);
 
       setUploadStatus({
         type: 'error',
-        message:
-          'Cannot connect to the backend server.'
+        message: 'Cannot connect to the backend server.'
       });
     } finally {
       setUploading(false);
@@ -230,13 +222,14 @@ export default function AdminPage() {
   // =========================================================
   // RETRAIN ML MODEL
   // =========================================================
+
   const handleRetrain = async () => {
     setRetraining(true);
     setRetrainStatus(null);
 
     try {
       const response = await fetch(
-        API_BASE_URL + '/admin/retrain',
+        `${API_BASE_URL}/admin/retrain`,
         {
           method: 'POST',
           headers: {
@@ -258,19 +251,16 @@ export default function AdminPage() {
           type: 'error',
           message:
             data.error ||
+            data.message ||
             'ML model retraining failed.'
         });
       }
     } catch (error) {
-      console.error(
-        'Retrain error:',
-        error
-      );
+      console.error('Retrain error:', error);
 
       setRetrainStatus({
         type: 'error',
-        message:
-          'Cannot connect to the ML backend.'
+        message: 'Cannot connect to the ML backend.'
       });
     } finally {
       setRetraining(false);
@@ -280,11 +270,10 @@ export default function AdminPage() {
   // =========================================================
   // DELETE RECORD
   // =========================================================
+
   const handleDelete = async (id, name) => {
     const confirmed = window.confirm(
-      'Are you sure you want to delete the water record for ' +
-        name +
-        '?'
+      `Are you sure you want to delete the water record for ${name}?`
     );
 
     if (!confirmed) {
@@ -293,9 +282,7 @@ export default function AdminPage() {
 
     try {
       const response = await fetch(
-        API_BASE_URL +
-          '/villages/' +
-          id,
+        `${API_BASE_URL}/villages/${id}`,
         {
           method: 'DELETE'
         }
@@ -313,10 +300,7 @@ export default function AdminPage() {
         );
       }
     } catch (error) {
-      console.error(
-        'Delete error:',
-        error
-      );
+      console.error('Delete error:', error);
 
       alert(
         'Server error while deleting record.'
@@ -327,6 +311,7 @@ export default function AdminPage() {
   // =========================================================
   // OPEN EDIT MODAL
   // =========================================================
+
   const handleOpenEdit = (village) => {
     setEditingVillage(village);
 
@@ -383,6 +368,7 @@ export default function AdminPage() {
   // =========================================================
   // SAVE EDIT
   // =========================================================
+
   const handleSaveEdit = async () => {
     if (!editingVillage) {
       return;
@@ -394,41 +380,23 @@ export default function AdminPage() {
 
         pH: Number(editFormData.pH),
         TDS: Number(editFormData.TDS),
-        Turbidity: Number(
-          editFormData.Turbidity
-        ),
-        Fluoride: Number(
-          editFormData.Fluoride
-        ),
-        Nitrate: Number(
-          editFormData.Nitrate
-        ),
-        Iron: Number(
-          editFormData.Iron
-        ),
-        Hardness: Number(
-          editFormData.Hardness
-        ),
-        Chloride: Number(
-          editFormData.Chloride
-        ),
-        Bacteria: Number(
-          editFormData.Bacteria
-        )
+        Turbidity: Number(editFormData.Turbidity),
+        Fluoride: Number(editFormData.Fluoride),
+        Nitrate: Number(editFormData.Nitrate),
+        Iron: Number(editFormData.Iron),
+        Hardness: Number(editFormData.Hardness),
+        Chloride: Number(editFormData.Chloride),
+        Bacteria: Number(editFormData.Bacteria)
       };
 
       const response = await fetch(
-        API_BASE_URL +
-          '/villages/' +
-          editingVillage._id,
+        `${API_BASE_URL}/villages/${editingVillage._id}`,
         {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify(
-            updatedData
-          )
+          body: JSON.stringify(updatedData)
         }
       );
 
@@ -447,10 +415,7 @@ export default function AdminPage() {
         );
       }
     } catch (error) {
-      console.error(
-        'Edit error:',
-        error
-      );
+      console.error('Edit error:', error);
 
       alert(
         'Server error while updating record.'
@@ -461,40 +426,36 @@ export default function AdminPage() {
   // =========================================================
   // SEARCH
   // =========================================================
-  const filteredVillages =
-    villages.filter((village) => {
-      const villageName =
-        String(
-          village.Village || ''
-        ).toLowerCase();
 
-      const mandal =
-        String(
-          village.Mandal || ''
-        ).toLowerCase();
+  const filteredVillages = villages.filter((village) => {
+    const villageName = String(
+      village.Village || ''
+    ).toLowerCase();
 
-      const district =
-        String(
-          village.District || ''
-        ).toLowerCase();
+    const mandal = String(
+      village.Mandal || ''
+    ).toLowerCase();
 
-      const search =
-        searchQuery.toLowerCase();
+    const district = String(
+      village.District || ''
+    ).toLowerCase();
 
-      return (
-        villageName.includes(search) ||
-        mandal.includes(search) ||
-        district.includes(search)
-      );
-    });
+    const search = searchQuery.toLowerCase().trim();
+
+    return (
+      villageName.includes(search) ||
+      mandal.includes(search) ||
+      district.includes(search)
+    );
+  });
 
   // =========================================================
   // LOGIN SCREEN
   // =========================================================
+
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
-
+      <div className="w-full flex justify-center items-center py-10">
         <div className="w-full max-w-md">
 
           <div className="glass-card p-8 rounded-2xl border border-slate-800 text-center space-y-6">
@@ -533,9 +494,7 @@ export default function AdminPage() {
                   type="text"
                   value={username}
                   onChange={(e) =>
-                    setUsername(
-                      e.target.value
-                    )
+                    setUsername(e.target.value)
                   }
                   placeholder="admin"
                   autoComplete="username"
@@ -553,9 +512,7 @@ export default function AdminPage() {
                   type="password"
                   value={password}
                   onChange={(e) =>
-                    setPassword(
-                      e.target.value
-                    )
+                    setPassword(e.target.value)
                   }
                   placeholder="••••••••"
                   autoComplete="current-password"
@@ -599,7 +556,6 @@ export default function AdminPage() {
           </div>
 
         </div>
-
       </div>
     );
   }
@@ -607,10 +563,12 @@ export default function AdminPage() {
   // =========================================================
   // ADMIN DASHBOARD
   // =========================================================
+
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-8">
 
       {/* HEADER */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
         <div className="flex items-center space-x-4">
@@ -642,9 +600,11 @@ export default function AdminPage() {
       </div>
 
       {/* TOP CONTROLS */}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* UPLOAD */}
+
         <div className="glass-card p-6 sm:p-8 border-cyan-500/30 space-y-4">
 
           <div className="flex items-center justify-between gap-3">
@@ -678,6 +638,7 @@ export default function AdminPage() {
                 )
               }
             >
+
               {uploadStatus.type === 'success' ? (
                 <CheckCircle className="w-4 h-4" />
               ) : (
@@ -685,6 +646,7 @@ export default function AdminPage() {
               )}
 
               {uploadStatus.message}
+
             </div>
           )}
 
@@ -700,7 +662,7 @@ export default function AdminPage() {
               onChange={(e) =>
                 setUploadFile(
                   e.target.files &&
-                    e.target.files[0]
+                  e.target.files[0]
                     ? e.target.files[0]
                     : null
                 )
@@ -716,17 +678,16 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              disabled={
-                !uploadFile ||
-                uploading
-              }
+              disabled={!uploadFile || uploading}
               className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 transition-all text-xs flex items-center justify-center gap-2"
             >
+
               <Upload className="w-4 h-4" />
 
               {uploading
                 ? 'Importing Dataset...'
                 : 'Import Dataset & Update Database'}
+
             </button>
 
           </form>
@@ -734,9 +695,11 @@ export default function AdminPage() {
         </div>
 
         {/* RETRAIN */}
+
         <div className="glass-card p-6 sm:p-8 border-sky-500/30 space-y-4 flex flex-col justify-between">
 
           <div>
+
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <RefreshCw className="w-5 h-5 text-cyan-400" />
               Retrain ML Engine
@@ -746,6 +709,7 @@ export default function AdminPage() {
               Retrain the machine-learning model using the
               current water-quality dataset.
             </p>
+
           </div>
 
           {retrainStatus && (
@@ -759,6 +723,7 @@ export default function AdminPage() {
                 )
               }
             >
+
               {retrainStatus.type === 'success' ? (
                 <CheckCircle className="w-4 h-4" />
               ) : (
@@ -766,6 +731,7 @@ export default function AdminPage() {
               )}
 
               {retrainStatus.message}
+
             </div>
           )}
 
@@ -774,6 +740,7 @@ export default function AdminPage() {
             disabled={retraining}
             className="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 disabled:opacity-50 transition-all text-xs flex items-center justify-center gap-2 shadow-lg"
           >
+
             <RefreshCw
               className={
                 'w-4 h-4 ' +
@@ -788,6 +755,7 @@ export default function AdminPage() {
             {retraining
               ? 'Retraining ML Models...'
               : 'Execute ML Model Retraining'}
+
           </button>
 
         </div>
@@ -795,11 +763,13 @@ export default function AdminPage() {
       </div>
 
       {/* DATABASE */}
+
       <div className="glass-card p-6 sm:p-8 space-y-6">
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
           <div>
+
             <h2 className="text-lg font-bold text-white">
               Village Water Quality Records ({filteredVillages.length})
             </h2>
@@ -807,6 +777,7 @@ export default function AdminPage() {
             <p className="text-xs text-slate-400">
               View, edit, or delete village entries.
             </p>
+
           </div>
 
           <div className="relative w-full sm:w-72">
@@ -817,9 +788,7 @@ export default function AdminPage() {
               type="text"
               value={searchQuery}
               onChange={(e) =>
-                setSearchQuery(
-                  e.target.value
-                )
+                setSearchQuery(e.target.value)
               }
               placeholder="Search records..."
               className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-cyan-500 focus:outline-none"
@@ -830,6 +799,7 @@ export default function AdminPage() {
         </div>
 
         {/* TABLE */}
+
         <div className="overflow-x-auto">
 
           <table className="w-full text-left text-xs">
@@ -837,14 +807,39 @@ export default function AdminPage() {
             <thead className="bg-slate-900/90 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
 
               <tr>
-                <th className="p-3">Village</th>
-                <th className="p-3">Mandal</th>
-                <th className="p-3">District</th>
-                <th className="p-3">Classification</th>
-                <th className="p-3">Safe Prob (%)</th>
-                <th className="p-3">Unsafe Prob (%)</th>
-                <th className="p-3">Quality Score</th>
-                <th className="p-3 text-right">Actions</th>
+
+                <th className="p-3">
+                  Village
+                </th>
+
+                <th className="p-3">
+                  Mandal
+                </th>
+
+                <th className="p-3">
+                  District
+                </th>
+
+                <th className="p-3">
+                  Classification
+                </th>
+
+                <th className="p-3">
+                  Safe Prob (%)
+                </th>
+
+                <th className="p-3">
+                  Unsafe Prob (%)
+                </th>
+
+                <th className="p-3">
+                  Quality Score
+                </th>
+
+                <th className="p-3 text-right">
+                  Actions
+                </th>
+
               </tr>
 
             </thead>
@@ -852,28 +847,31 @@ export default function AdminPage() {
             <tbody className="divide-y divide-slate-800/80 text-slate-300">
 
               {filteredVillages.length === 0 ? (
+
                 <tr>
+
                   <td
                     colSpan="8"
                     className="p-10 text-center text-slate-500"
                   >
                     No village records found.
                   </td>
+
                 </tr>
+
               ) : (
+
                 filteredVillages.map(
                   (village, index) => {
 
                     const status =
                       String(
-                        village.WaterQualityStatus ||
-                          ''
+                        village.WaterQualityStatus || ''
                       ).toLowerCase();
 
                     const drinkable =
                       String(
-                        village.drinkable ||
-                          ''
+                        village.drinkable || ''
                       ).toLowerCase();
 
                     const isSafe =
@@ -881,42 +879,26 @@ export default function AdminPage() {
                       drinkable === 'drinkable';
 
                     const safeProb =
-                      village.safeProbability !==
-                      undefined &&
-                      village.safeProbability !==
-                      null
-                        ? Number(
-                            village.safeProbability
-                          )
+                      village.safeProbability !== undefined &&
+                      village.safeProbability !== null
+                        ? Number(village.safeProbability)
                         : isSafe
                           ? 88
                           : 18;
 
                     const unsafeProb =
-                      village.unsafeProbability !==
-                      undefined &&
-                      village.unsafeProbability !==
-                      null
-                        ? Number(
-                            village.unsafeProbability
-                          )
+                      village.unsafeProbability !== undefined &&
+                      village.unsafeProbability !== null
+                        ? Number(village.unsafeProbability)
                         : 100 - safeProb;
 
                     const score =
-                      village.waterQualityScore !==
-                        undefined &&
-                      village.waterQualityScore !==
-                        null
-                        ? Number(
-                            village.waterQualityScore
-                          )
-                        : village.safetyScore !==
-                              undefined &&
-                          village.safetyScore !==
-                            null
-                          ? Number(
-                              village.safetyScore
-                            )
+                      village.waterQualityScore !== undefined &&
+                      village.waterQualityScore !== null
+                        ? Number(village.waterQualityScore)
+                        : village.safetyScore !== undefined &&
+                          village.safetyScore !== null
+                          ? Number(village.safetyScore)
                           : isSafe
                             ? 88
                             : 42;
@@ -931,18 +913,15 @@ export default function AdminPage() {
                       >
 
                         <td className="p-3 font-bold text-white">
-                          {village.Village ||
-                            '-'}
+                          {village.Village || '-'}
                         </td>
 
                         <td className="p-3">
-                          {village.Mandal ||
-                            '-'}
+                          {village.Mandal || '-'}
                         </td>
 
                         <td className="p-3 text-slate-400">
-                          {village.District ||
-                            '-'}
+                          {village.District || '-'}
                         </td>
 
                         <td className="p-3">
@@ -965,23 +944,23 @@ export default function AdminPage() {
                         </td>
 
                         <td className="p-3 font-extrabold text-emerald-400">
-                          {safeProb.toFixed(
-                            1
-                          )}
+                          {Number.isFinite(safeProb)
+                            ? safeProb.toFixed(1)
+                            : '0.0'}
                           %
                         </td>
 
                         <td className="p-3 font-extrabold text-rose-400">
-                          {unsafeProb.toFixed(
-                            1
-                          )}
+                          {Number.isFinite(unsafeProb)
+                            ? unsafeProb.toFixed(1)
+                            : '0.0'}
                           %
                         </td>
 
                         <td className="p-3 font-bold text-cyan-300">
-                          {score.toFixed(
-                            1
-                          )}
+                          {Number.isFinite(score)
+                            ? score.toFixed(1)
+                            : '0.0'}
                           %
                         </td>
 
@@ -989,9 +968,7 @@ export default function AdminPage() {
 
                           <button
                             onClick={() =>
-                              handleOpenEdit(
-                                village
-                              )
+                              handleOpenEdit(village)
                             }
                             className="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-400 transition-colors mr-2"
                             title="Edit Record"
@@ -1018,6 +995,7 @@ export default function AdminPage() {
                     );
                   }
                 )
+
               )}
 
             </tbody>
@@ -1029,7 +1007,9 @@ export default function AdminPage() {
       </div>
 
       {/* EDIT MODAL */}
+
       {editingVillage && (
+
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
 
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
@@ -1042,9 +1022,10 @@ export default function AdminPage() {
               </h3>
 
               <button
-                onClick={() =>
-                  setEditingVillage(null)
-                }
+                onClick={() => {
+                  setEditingVillage(null);
+                  setEditFormData({});
+                }}
                 className="text-slate-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
@@ -1055,48 +1036,17 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 gap-3 text-xs">
 
               {[
-                [
-                  'pH',
-                  'pH Level',
-                  '0.1'
-                ],
-                [
-                  'TDS',
-                  'TDS (mg/L)',
-                  '1'
-                ],
-                [
-                  'Turbidity',
-                  'Turbidity (NTU)',
-                  '0.1'
-                ],
-                [
-                  'Fluoride',
-                  'Fluoride (mg/L)',
-                  '0.01'
-                ],
-                [
-                  'Nitrate',
-                  'Nitrate (mg/L)',
-                  '0.1'
-                ],
-                [
-                  'Iron',
-                  'Iron (mg/L)',
-                  '0.01'
-                ],
-                [
-                  'Hardness',
-                  'Hardness (mg/L)',
-                  '1'
-                ],
-                [
-                  'Chloride',
-                  'Chloride (mg/L)',
-                  '1'
-                ]
+                ['pH', 'pH Level', '0.1'],
+                ['TDS', 'TDS (mg/L)', '1'],
+                ['Turbidity', 'Turbidity (NTU)', '0.1'],
+                ['Fluoride', 'Fluoride (mg/L)', '0.01'],
+                ['Nitrate', 'Nitrate (mg/L)', '0.1'],
+                ['Iron', 'Iron (mg/L)', '0.01'],
+                ['Hardness', 'Hardness (mg/L)', '1'],
+                ['Chloride', 'Chloride (mg/L)', '1']
               ].map(
                 ([key, label, step]) => (
+
                   <div key={key}>
 
                     <label className="block text-slate-300 mb-1 font-semibold">
@@ -1107,25 +1057,21 @@ export default function AdminPage() {
                       type="number"
                       step={step}
                       value={
-                        editFormData[
-                          key
-                        ] !== undefined
-                          ? editFormData[
-                              key
-                            ]
+                        editFormData[key] !== undefined
+                          ? editFormData[key]
                           : ''
                       }
                       onChange={(e) =>
                         setEditFormData({
                           ...editFormData,
-                          [key]:
-                            e.target.value
+                          [key]: e.target.value
                         })
                       }
                       className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-bold"
                     />
 
                   </div>
+
                 )
               )}
 
@@ -1137,9 +1083,7 @@ export default function AdminPage() {
 
                 <select
                   value={
-                    Number(
-                      editFormData.Bacteria
-                    ) === 1
+                    Number(editFormData.Bacteria) === 1
                       ? 'Present'
                       : 'Absent'
                   }
@@ -1147,14 +1091,14 @@ export default function AdminPage() {
                     setEditFormData({
                       ...editFormData,
                       Bacteria:
-                        e.target.value ===
-                        'Present'
+                        e.target.value === 'Present'
                           ? 1
                           : 0
                     })
                   }
                   className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold"
                 >
+
                   <option value="Absent">
                     Absent (Safe)
                   </option>
@@ -1162,6 +1106,7 @@ export default function AdminPage() {
                   <option value="Present">
                     Present (Hazardous)
                   </option>
+
                 </select>
 
               </div>
@@ -1171,9 +1116,10 @@ export default function AdminPage() {
             <div className="flex justify-end space-x-3 pt-3 border-t border-slate-800">
 
               <button
-                onClick={() =>
-                  setEditingVillage(null)
-                }
+                onClick={() => {
+                  setEditingVillage(null);
+                  setEditFormData({});
+                }}
                 className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
               >
                 Cancel
@@ -1192,9 +1138,9 @@ export default function AdminPage() {
           </div>
 
         </div>
+
       )}
 
     </div>
   );
 }
-```
