@@ -8,6 +8,8 @@ import WaterGauge from '../components/WaterGauge';
 import SafetyScoreCircle from '../components/SafetyScoreCircle';
 import ParameterCard from '../components/ParameterCard';
 
+import API_BASE_URL from '../config/api';
+
 export default function VillageReportPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -29,8 +31,14 @@ export default function VillageReportPage() {
     }
 
     setLoading(true);
-    fetch(`/api/villages/by-name?district=${encodeURIComponent(district)}&mandal=${encodeURIComponent(mandal)}&village=${encodeURIComponent(villageName)}`)
-      .then(res => res.json())
+    fetch(`${API_BASE_URL}/villages/by-name?district=${encodeURIComponent(district)}&mandal=${encodeURIComponent(mandal)}&village=${encodeURIComponent(villageName)}`)
+      .then(async (res) => {
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`API request failed (${res.status}): ${text}`);
+        }
+        return res.json();
+      })
       .then(resData => {
         if (resData.success && resData.found) {
           setVillageData(resData.data);

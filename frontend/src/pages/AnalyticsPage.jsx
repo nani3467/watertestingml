@@ -2,13 +2,21 @@ import React, { useState, useEffect } from 'react';
 import { BarChart3, PieChart, Database, ShieldCheck, AlertTriangle, Activity, Brain, CheckCircle, Layers } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart as RePieChart, Pie, Cell, Legend } from 'recharts';
 
+import API_BASE_URL from '../config/api';
+
 export default function AnalyticsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/analytics')
-      .then(res => res.json())
+    fetch(`${API_BASE_URL}/analytics`)
+      .then(async (res) => {
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`API request failed (${res.status}): ${text}`);
+        }
+        return res.json();
+      })
       .then(resData => {
         if (resData.success) {
           setData(resData);

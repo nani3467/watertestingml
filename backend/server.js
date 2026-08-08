@@ -47,6 +47,15 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Global JSON error handler middleware to prevent default HTML error responses
+app.use((err, req, res, next) => {
+  console.error('API Error:', err);
+  res.status(err.status || 500).json({
+    success: false,
+    error: err.message || 'Internal Server Error'
+  });
+});
+
 app.listen(PORT, async () => {
   console.log(`🚀 Water Quality Backend API running on port ${PORT}`);
   // Seed dataset if database is empty

@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import { MapPin, ShieldCheck, AlertTriangle, Eye, Activity, Filter } from 'lucide-react';
 import ReportModal from '../components/ReportModal';
+import API_BASE_URL from '../config/api';
 
 // Custom SVG Markers for Leaflet
 const createCustomIcon = (color) => {
@@ -34,8 +35,14 @@ export default function MapViewPage() {
   const [filterStatus, setFilterStatus] = useState('ALL');
 
   useEffect(() => {
-    fetch('/api/villages')
-      .then(res => res.json())
+    fetch(`${API_BASE_URL}/villages`)
+      .then(async (res) => {
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`API request failed (${res.status}): ${text}`);
+        }
+        return res.json();
+      })
       .then(data => {
         if (data.success) {
           setVillages(data.data);

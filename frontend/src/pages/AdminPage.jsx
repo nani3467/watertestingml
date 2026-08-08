@@ -16,13 +16,7 @@ import {
   Zap
 } from 'lucide-react';
 
-// ============================================================
-// API CONFIGURATION
-// ============================================================
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL ||
-  'https://watertestingml.onrender.com/api';
+import API_BASE_URL from '../config/api';
 
 // ============================================================
 // ADMIN PAGE
@@ -225,6 +219,11 @@ export default function AdminPage() {
         }
       );
 
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`API request failed (${response.status}): ${text}`);
+      }
+
       const data =
         await response.json();
 
@@ -357,6 +356,11 @@ export default function AdminPage() {
           }
         );
 
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`API request failed (${response.status}): ${text}`);
+      }
+
       const data =
         await response.json();
 
@@ -456,6 +460,11 @@ export default function AdminPage() {
           }
         );
 
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`API request failed (${response.status}): ${text}`);
+      }
+
       const data =
         await response.json();
 
@@ -551,6 +560,11 @@ export default function AdminPage() {
             method: 'DELETE'
           }
         );
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`API request failed (${response.status}): ${text}`);
+      }
 
       const data =
         await response.json();
@@ -727,6 +741,11 @@ export default function AdminPage() {
               )
           }
         );
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`API request failed (${response.status}): ${text}`);
+      }
 
       const data =
         await response.json();
@@ -1890,4 +1909,3 @@ export default function AdminPage() {
   );
 
 }
-```

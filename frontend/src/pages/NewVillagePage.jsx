@@ -4,6 +4,8 @@ import { PlusCircle, Sparkles, Save, Activity, CheckCircle2, AlertTriangle, Shie
 import WaterGauge from '../components/WaterGauge';
 import AiInsightsBox from '../components/AiInsightsBox';
 
+import API_BASE_URL from '../config/api';
+
 export default function NewVillagePage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -40,7 +42,7 @@ export default function NewVillagePage() {
     setErrorMsg(null);
 
     try {
-      const res = await fetch('/api/predict', {
+      const res = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -57,6 +59,11 @@ export default function NewVillagePage() {
         })
       });
 
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`API request failed (${res.status}): ${text}`);
+      }
+
       const data = await res.json();
       if (data.success) {
         setPredictionResult(data.data);
@@ -65,7 +72,7 @@ export default function NewVillagePage() {
       }
     } catch (err) {
       console.error('Prediction error:', err);
-      setErrorMsg('Server error during prediction');
+      setErrorMsg(err.message || 'Server error during prediction');
     } finally {
       setPredicting(false);
     }
@@ -81,7 +88,7 @@ export default function NewVillagePage() {
     setErrorMsg(null);
 
     try {
-      const res = await fetch('/api/villages', {
+      const res = await fetch(`${API_BASE_URL}/villages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -98,6 +105,11 @@ export default function NewVillagePage() {
         })
       });
 
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`API request failed (${res.status}): ${text}`);
+      }
+
       const data = await res.json();
       if (data.success) {
         setSaveSuccess(true);
@@ -109,7 +121,7 @@ export default function NewVillagePage() {
       }
     } catch (err) {
       console.error('Save error:', err);
-      setErrorMsg('Server error while saving record');
+      setErrorMsg(err.message || 'Server error while saving record');
     } finally {
       setSaving(false);
     }

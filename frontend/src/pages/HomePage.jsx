@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, MapPin, Droplets, ShieldCheck, AlertTriangle, ArrowRight, Sparkles, Filter, Database, Activity } from 'lucide-react';
 
+import API_BASE_URL from '../config/api';
+
 export default function HomePage() {
   const navigate = useNavigate();
   const [hierarchy, setHierarchy] = useState({});
@@ -21,8 +23,14 @@ export default function HomePage() {
 
   useEffect(() => {
     // Fetch locations hierarchy
-    fetch('/api/villages/locations')
-      .then(res => res.json())
+    fetch(`${API_BASE_URL}/villages/locations`)
+      .then(async (res) => {
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`API request failed (${res.status}): ${text}`);
+        }
+        return res.json();
+      })
       .then(data => {
         if (data.success) {
           setHierarchy(data.hierarchy);
@@ -32,8 +40,14 @@ export default function HomePage() {
       .catch(err => console.error('Error fetching locations:', err));
 
     // Fetch summary stats & villages list
-    fetch('/api/villages')
-      .then(res => res.json())
+    fetch(`${API_BASE_URL}/villages`)
+      .then(async (res) => {
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`API request failed (${res.status}): ${text}`);
+        }
+        return res.json();
+      })
       .then(data => {
         if (data.success) {
           setAllVillagesData(data.data);

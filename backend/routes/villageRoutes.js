@@ -114,26 +114,76 @@ router.get('/:id', async (req, res) => {
 // POST /api/villages - Add or Update village record
 router.post('/', async (req, res) => {
   try {
+    const body = req.body;
+
+    // Support array of village objects in JSON body
+    if (Array.isArray(body)) {
+      const processedVillages = [];
+      for (const item of body) {
+        const d = String(item.District || item.district || '').trim();
+        const m = String(item.Mandal || item.mandal || '').trim();
+        const v = String(item.Village || item.village || '').trim();
+        if (!d || !m || !v) continue;
+
+        const numBacteria = (item.Bacteria === 1 || String(item.Bacteria).toLowerCase() === 'present' || String(item.Bacteria).toLowerCase() === 'true') ? 1 : 0;
+        const params = {
+          pH: Number(item.pH || 7.0), TDS: Number(item.TDS || 300), Turbidity: Number(item.Turbidity || 1.0),
+          Fluoride: Number(item.Fluoride || 0.6), Nitrate: Number(item.Nitrate || 15.0), Iron: Number(item.Iron || 0.1),
+          Hardness: Number(item.Hardness || 150), Chloride: Number(item.Chloride || 100), Bacteria: numBacteria
+        };
+        const pred = MlService.predictFallback(params);
+        processedVillages.push({
+          District: d, Mandal: m, Village: v,
+          ...params,
+          WaterQualityStatus: pred.status,
+          drinkable: pred.drinkable,
+          safetyScore: pred.waterQualityScore,
+          waterQualityScore: pred.waterQualityScore,
+          safeProbability: pred.safeProbability,
+          unsafeProbability: pred.unsafeProbability,
+          confidence: pred.safeProbability,
+          reasons: pred.reasons,
+          recommendation: pred.recommendation,
+          aiInsights: pred.aiInsights
+        });
+      }
+      if (processedVillages.length === 0) {
+        return res.status(400).json({ success: false, error: 'No valid village objects found. Required fields: District, Mandal, Village.' });
+      }
+      const updatedList = await Storage.bulkUpsertVillages(processedVillages);
+      return res.status(201).json({
+        success: true,
+        message: `Successfully created/updated ${processedVillages.length} village records`,
+        count: processedVillages.length,
+        totalCount: updatedList.length
+      });
+    }
+
+    // Support single village object
     const { District, Mandal, Village, pH, TDS, Turbidity, Fluoride, Nitrate, Iron, Hardness, Chloride, Bacteria } = req.body;
 
-    if (!District || !Mandal || !Village) {
+    const d = String(District || '').trim();
+    const m = String(Mandal || '').trim();
+    const v = String(Village || '').trim();
+
+    if (!d || !m || !v) {
       return res.status(400).json({ success: false, error: 'District, Mandal, and Village are required fields.' });
     }
 
     const numBacteria = (Bacteria === 1 || String(Bacteria).toLowerCase() === 'present' || String(Bacteria).toLowerCase() === 'true') ? 1 : 0;
     const params = {
-      pH: Number(pH), TDS: Number(TDS), Turbidity: Number(Turbidity),
-      Fluoride: Number(Fluoride), Nitrate: Number(Nitrate), Iron: Number(Iron),
-      Hardness: Number(Hardness), Chloride: Number(Chloride), Bacteria: numBacteria
+      pH: Number(pH || 7.0), TDS: Number(TDS || 300), Turbidity: Number(Turbidity || 1.0),
+      Fluoride: Number(Fluoride || 0.6), Nitrate: Number(Nitrate || 15.0), Iron: Number(Iron || 0.1),
+      Hardness: Number(Hardness || 150), Chloride: Number(Chloride || 100), Bacteria: numBacteria
     };
 
     // Run ML prediction
     const prediction = await MlService.predict(params);
 
     const fullRecord = {
-      District: District.trim(),
-      Mandal: Mandal.trim(),
-      Village: Village.trim(),
+      District: d,
+      Mandal: m,
+      Village: v,
       ...params,
       WaterQualityStatus: prediction.status,
       drinkable: prediction.drinkable,
@@ -148,13 +198,13 @@ router.post('/', async (req, res) => {
     };
 
     const saved = await Storage.saveOrUpdateVillage(fullRecord);
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: 'Village record saved successfully',
       data: { ...saved, ...prediction }
     });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, error: err.message });
   }
 });
 

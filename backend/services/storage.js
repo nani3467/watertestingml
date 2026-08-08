@@ -43,18 +43,22 @@ const Storage = {
   },
 
   async findVillageByName(district, mandal, villageName) {
+    const dStr = String(district || '').trim();
+    const mStr = String(mandal || '').trim();
+    const vStr = String(villageName || '').trim();
+
     if (isMongoConnected()) {
       return await Village.findOne({
-        District: { $regex: new RegExp(`^${district}$`, 'i') },
-        Mandal: { $regex: new RegExp(`^${mandal}$`, 'i') },
-        Village: { $regex: new RegExp(`^${villageName}$`, 'i') }
+        District: { $regex: new RegExp(`^${dStr}$`, 'i') },
+        Mandal: { $regex: new RegExp(`^${mStr}$`, 'i') },
+        Village: { $regex: new RegExp(`^${vStr}$`, 'i') }
       }).lean();
     }
     const list = readJsonFile();
     return list.find(v =>
-      v.District.toLowerCase() === district.toLowerCase() &&
-      v.Mandal.toLowerCase() === mandal.toLowerCase() &&
-      v.Village.toLowerCase() === villageName.toLowerCase()
+      String(v.District || '').toLowerCase() === dStr.toLowerCase() &&
+      String(v.Mandal || '').toLowerCase() === mStr.toLowerCase() &&
+      String(v.Village || '').toLowerCase() === vStr.toLowerCase()
     );
   },
 
@@ -63,13 +67,13 @@ const Storage = {
       return await Village.findById(id).lean();
     }
     const list = readJsonFile();
-    return list.find(v => v._id === id || v.id === id);
+    return list.find(v => String(v._id) === String(id) || String(v.id) === String(id));
   },
 
   async saveOrUpdateVillage(villageData) {
-    const d = villageData.District.trim();
-    const m = villageData.Mandal.trim();
-    const v = villageData.Village.trim();
+    const d = String(villageData.District || '').trim();
+    const m = String(villageData.Mandal || '').trim();
+    const v = String(villageData.Village || '').trim();
 
     if (isMongoConnected()) {
       const updated = await Village.findOneAndUpdate(
@@ -82,9 +86,9 @@ const Storage = {
 
     let list = readJsonFile();
     const existingIndex = list.findIndex(item =>
-      item.District.toLowerCase() === d.toLowerCase() &&
-      item.Mandal.toLowerCase() === m.toLowerCase() &&
-      item.Village.toLowerCase() === v.toLowerCase()
+      String(item.District || '').toLowerCase() === d.toLowerCase() &&
+      String(item.Mandal || '').toLowerCase() === m.toLowerCase() &&
+      String(item.Village || '').toLowerCase() === v.toLowerCase()
     );
 
     const now = new Date().toISOString();
@@ -124,7 +128,7 @@ const Storage = {
     }
     let list = readJsonFile();
     const initialLen = list.length;
-    list = list.filter(v => v._id !== id && v.id !== id);
+    list = list.filter(v => String(v._id) !== String(id) && String(v.id) !== String(id));
     writeJsonFile(list);
     return list.length < initialLen;
   },
@@ -144,17 +148,23 @@ const Storage = {
 
     let list = readJsonFile();
     const map = new Map();
-    list.forEach(v => map.set(`${v.District.toLowerCase()}_${v.Mandal.toLowerCase()}_${v.Village.toLowerCase()}`, v));
+    list.forEach(v => map.set(`${String(v.District || '').toLowerCase()}_${String(v.Mandal || '').toLowerCase()}_${String(v.Village || '').toLowerCase()}`, v));
 
     const now = new Date().toISOString();
     villagesArray.forEach(item => {
-      const key = `${item.District.toLowerCase()}_${item.Mandal.toLowerCase()}_${item.Village.toLowerCase()}`;
+      const itemD = String(item.District || '').trim();
+      const itemM = String(item.Mandal || '').trim();
+      const itemV = String(item.Village || '').trim();
+      const key = `${itemD.toLowerCase()}_${itemM.toLowerCase()}_${itemV.toLowerCase()}`;
+
+      const safeItem = { ...item, District: itemD, Mandal: itemM, Village: itemV };
+
       if (map.has(key)) {
         const existing = map.get(key);
-        map.set(key, { ...existing, ...item, updatedAt: now });
+        map.set(key, { ...existing, ...safeItem, updatedAt: now });
       } else {
         const _id = `vil_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-        map.set(key, { _id, ...item, createdAt: now, updatedAt: now });
+        map.set(key, { _id, ...safeItem, createdAt: now, updatedAt: now });
       }
     });
 
